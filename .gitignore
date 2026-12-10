@@ -4,6 +4,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 # Generated visual QA baseline and screenshots
-qa/baseline/
-qa/baseline.zip
-qa/*.png
+archive/qa/baseline/
+archive/qa/baseline.zip
+archive/qa/*.png
+# Local duplicate source backups (already deployed under public/works/)
+archive/sources/

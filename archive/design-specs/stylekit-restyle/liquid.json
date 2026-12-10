@@ -1,0 +1,1410 @@
+{
+  "designDocument": {
+    "schemaVersion": "stylekit-design-document-v1",
+    "fileName": "design.md",
+    "locale": "en",
+    "contentType": "text/markdown",
+    "url": "https://www.stylekit.top/api/design/liquid-glass/design.md?locale=en",
+    "contentHash": "fcb02b562db5873159f6d15613ec84a56812ca2fbf0b9d45f9941784ef1646d3",
+    "content": "# Liquid Glass — Style Reference\n\n> Glass lets the scene through, bends it softly at the rim, and springs back to touch.\n\n**Theme:** mixed\n\nLiquid Glass combines a clear scene, a thin neutral surface, a fine directional rim highlight, and measured refraction. Reserve it for floating navigation, search, playback controls, and temporary menus; keep body copy and information cards steady and easy to read. Compatible environments must enable SVG backdrop displacement by default, with visible curvature at the rim and an undistorted center. White transparency plus blur is only a fallback, not the complete material. A curved optical profile and very subtle dispersion may be used. Keep labels legible on both light and dark backdrops. A press compresses briefly, a drag stretches slightly, and release settles over roughly 420ms.\n\n## Reference\n\nReference URL: <https://developer.apple.com/design/human-interface-guidelines/materials>\n\n## Colors\n\n| Name | Value | Token | Role |\n|---|---|---|---|\n| Paper | `#F3F2ED` | `--color-paper` | A quiet, low-contrast canvas that keeps floating glass and text clear. |\n| Graphite Ink | `#202929` | `--color-ink` | The primary text color for headings, body copy, and controls on light surfaces. |\n| Deep Sea Scene | `#25414A` | `--color-glass-scene` | Photographic, tonal, or lined content that glass can reveal and refract; dark floating layers use white text here. |\n| Salt Mist | `#E4EFEB` | `--color-glass-mist` | A muted blue-green used as the quiet base of a tinted material, never as a glow. |\n| Glancing Light | `#FFFFFF` | `--color-glass-glint` | A one-pixel highlight along the lit edge that reveals the surface curvature. |\n| Sage Focus | `#557B79` | `--color-focus` | Focus rings and a few state cues on light controls, with enough contrast to stay visible. |\n\n## Typography\n\n### System UI — Use the platform system face for a natural feel. Establish hierarchy with size, space, and medium weights, without strokes or glow.\n\n- **Substitute:** -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif\n- **Weights:** 400, 500, 600\n- **Sizes:** 12, 14, 16, 20, 28, 40, 56\n- **Line height:** 1.05 (display), 1.18 (headings), 1.55 (body)\n- **Letter spacing:** -0.045em on display, 0.025em on uppercase labels\n\n### Type Scale\n\n| Role | Family | Weight | Size | Line Height | Letter Spacing | Token |\n|---|---|---|---|---|---|---|\n| display | — | 500 | 56px | 1.05 | -0.045em | `--text-display` |\n| heading-lg | — | 500 | 40px | 1.12 | -0.035em | `--text-heading-lg` |\n| heading | — | 600 | 28px | 1.2 | — | `--text-heading` |\n| subheading | — | 500 | 20px | 1.35 | — | `--text-subheading` |\n| body-lg | — | 400 | 16px | 1.55 | — | `--text-body-lg` |\n| body | — | 400 | 14px | 1.5 | — | `--text-body` |\n| label | — | 500 | 12px | 1.35 | 0.025em | `--text-label` |\n\n## Spacing & Layout\n\n**Base unit:** 8px\n**Density:** comfortable\n\n### Spacing Scale\n\n| Name | Value | Token |\n|---|---|---|\n| 4 | 4px | `--spacing-4` |\n| 8 | 8px | `--spacing-8` |\n| 12 | 12px | `--spacing-12` |\n| 16 | 16px | `--spacing-16` |\n| 24 | 24px | `--spacing-24` |\n| 32 | 32px | `--spacing-32` |\n| 48 | 48px | `--spacing-48` |\n| 64 | 64px | `--spacing-64` |\n| 88 | 88px | `--spacing-88` |\n\n### Border Radius\n\n| Element | Value |\n|---|---|\n| buttons and navigation | 999px |\n| search and segmented controls | 999px |\n| cards | 24px |\n| menus and sheets | 28px |\n\n- **Page max-width:** 1120px\n- **Section gap:** 88px\n- **Card padding:** 24px\n- **Element gap:** 16px\n\n## Components\n\n### Floating Glass Bar\n\n**Role:** Primary navigation and scene switching\n\nA 56–64px capsule dock with at least a 44px hit area. Place it over a colorful photograph or content: the clear state uses low tint, real backdrop displacement enabled by default, and a one-pixel directional glint. Keep the center flat and refraction within an approximately 8–24px curved rim; subtle dispersion is allowed. Use white icons and labels on dark scenes; add a neutral tint on bright scenes so labels stay visible. The selected pill slides with drag, compresses to 0.96 on press, widens slightly while dragging, then springs home in about 420ms. Give keyboard focus a crisp two-pixel ring.\n\n- **Sizes:** 56–64px overall height; at least 44px per hit area; capsule radius\n- **States:** Idle; 110ms press compression; drag with slight horizontal stretch; 420ms spring settle; keyboard focus; disabled\n\n### Clear Glass Button\n\n**Role:** A light action over a photo or media\n\nA capsule at least 44px tall, with a low-tint surface, real edge refraction, and a fine top glint; use soft blur only as a fallback. Prefer white labels over dark scenes; switch to dark labels and a neutral tint over bright imagery. Compress lightly to 0.96 over about 110ms on press and return with a roughly 420ms spring. Respect reduced-motion preferences. Do not use the clear state when there is no visible content beneath it.\n\n- **Sizes:** 44px minimum hit target; capsule radius; 12–16px horizontal inset\n- **States:** Rest; hover edge glint; compress on press; visible focus; disabled at readable opacity\n\n### Tinted Glass Menu\n\n**Role:** Short menus and temporary choices\n\nA 22–28px corner radius and a more opaque warm-white or sage-tinted layer carry short labels, choices, and icons. Keep backdrop blur moderate, shadows soft, and the top glint fine. Menu text stays ink-colored. Put long explanations and complex settings on a stable solid panel.\n\n- **Sizes:** 22–28px radius; 8–16px item spacing; menu rows at least 44px high\n- **States:** Resting; focused or selected row; open; dismiss; keyboard navigation\n\n### Glass Search Field\n\n**Role:** Search over photography and color\n\nA rounded capsule at least 44px tall, with a tinted refracting outer surface, a flat center, and blur only as an unsupported-browser fallback. Search text and results use dark ink; keep placeholder contrast readable. The rim highlight remains still. Show keyboard focus with a separate high-contrast sage ring, not a glow.\n\n- **Sizes:** 44–52px height; capsule radius; 12–16px horizontal inset\n- **States:** Empty; editing; focus-visible; clear action; results; no results; disabled\n\n### Solid Reading Card\n\n**Role:** Explanatory copy, data, and long-form content\n\nUse a stable warm-white solid surface, a 22–24px radius, and 24px padding. At most, add a low-contrast neutral divider and soft outer shadow. Keep refraction off so scrolling backdrops cannot compete with reading.\n\n- **Sizes:** 22–24px radius; 24px padding; generous text measure\n- **States:** Stable reading surface; optional subtle hover when interactive\n\n## Do's and Don'ts\n\n### Do\n\n- Use clear glass for navigation and controls only when there is visible content beneath\n- Choose white or ink labels to keep contrast clear on each backdrop\n- Use a one-pixel directional glint and slight displacement to reveal curvature\n- Tint short transient content such as menus to preserve contrast\n- Keep body copy, tables, and dense information on steady solid surfaces\n- Compress lightly on an approximately 110ms press, stretch a little while dragging, and spring back over about 420ms\n- Respect reduced-motion and reduced-transparency accessibility preferences\n- Keep a readable frosted surface and fine glint when live refraction is unavailable\n\n### Don't\n\n- Do not use rainbow rims, neon headline strokes, or colored glow as refraction\n- Do not spread clear glass across cards, body copy, and the whole page\n- Do not place clear glass on a flat ground with nothing to reveal\n- Do not let glints or refraction reduce text, icon, or focus contrast\n- Do not randomly morph corner radii at rest; liquid feedback should follow interaction\n- Do not assume live filter support is identical across browsers\n\n## Surfaces\n\n| Level | Name | Value | Purpose |\n|---|---|---|---|\n| 0 | Paper canvas | `#F3F2ED` | Stable reading and content surface |\n| 1 | Clear glass | `rgba(255, 255, 255, 0.12)` | Floating controls on a rich, darker scene |\n| 2 | Tinted glass | `rgba(239, 245, 242, 0.86)` | Menus and short labels over a bright or detailed scene |\n| 3 | Solid content | `#FCFCFA` | Long-form copy, data, and controls requiring steady contrast |\n\n## Elevation\n\n- **Floating control:** `0 8px 24px rgba(19, 37, 41, 0.12), inset 0 1px 0 rgba(255,255,255,0.72)`\n- **Transient panel:** `0 16px 40px rgba(19, 37, 41, 0.18), inset 0 1px 0 rgba(255,255,255,0.78)`\n\n## Imagery\n\nGive clear glass real detail to reveal: photography, quiet contour lines, tonal shifts, or a geometric grid. Place the texture beneath floating controls so straight lines and fine detail shift slightly at the rim while the center stays calm. Avoid rainbow gradients, neon type, and blank single-color grounds that rely on blur alone.\n\n## Layout\n\nOrganize the page on warm paper, with a detailed photograph, contours, or a grid as the preview stage, checking both bright and dark backdrops. Keep a clear hierarchy from stable content to floating controls: navigation and short menus may hover, while the information itself stays on a solid legible surface. Center the scene and dock on desktop; on narrow screens retain the same touch-sized capsule and leave room for system safe areas.\n\n## Agent Prompt Guide\n\n### Implementation Contract\n\n- Use the requested page, user task and real content as the brief. Implement only the requested scope; identify missing business information instead of inventing data or capabilities.\n- Inspect the current project, stack and components first. Reuse its structure, routes, dependencies and components; do not rebuild unrelated pages or features.\n- Use the project's breakpoints to adapt columns and spacing for narrow and desktop screens. Preserve hierarchy and prevent accidental horizontal overflow.\n- For interactions in scope, support keyboard focus and reduced motion, with applicable disabled, loading, empty and error states.\n- Run the project's existing checks after implementation. Report only tests and visual checks actually run, and list unverified behavior.\n\nQUICK COLOR REFERENCE:\n\n- text: `#202929`\n- background: `#F3F2ED`\n- scene: `#25414A`\n- glassTint: `rgba(255, 255, 255, 0.12)`\n- glint: `rgba(255, 255, 255, 0.72)`\n- focus: `#557B79`\n\nEXAMPLE COMPONENT PROMPTS:\n\n1. Design a clear liquid-glass dock over photography with fine lines and tonal detail. Use low neutral tint, a one-pixel directional glint, and SVG backdrop displacement enabled by default. Build a narrow rim from surface normals and a refraction profile with a flat center. Allow very subtle dispersion without painted rainbow borders. Give each option a 44px minimum hit area and keep labels legible against light or dark scenes. Lightly compress on press, stretch slightly sideways during drag, then spring back in about 420ms. Add keyboard focus and honor reduced motion. Keep body copy and information cards on warm-white solid surfaces; use a more opaque sage-tinted layer for menus. Enable live backdrop refraction only in Chromium and retain the same surface with a frosted fallback elsewhere. Avoid rainbow rims, neon text, and continuous idle morphing.\n\n## Similar Brands\n\n- **Apple Style** (`apple-style`) — Shares system type, restrained hierarchy, and whitespace; Liquid Glass adds edge refraction and touch response.\n- **macOS Vibrancy** (`macos-vibrancy`) — Also lets content show through controls; Liquid Glass adds clearer optical curvature at the edge and elastic touch feedback.\n\n## Required Optical Implementation and Source References\n\nOn compatible engines, navigation, buttons, search, and overlays must use a real backdrop-refraction renderer with visible edge bending; backdrop-blur alone is insufficient. StyleKit uses components/liquid-glass/liquid-glass.tsx with lib/liquid-glass/optics.ts: a Snell curved-rim profile, analytic rounded-rectangle normals, a neutral center, size-bounded displacement, subtle optional dispersion, and a pointer-directed rim highlight. CSS recipes describe the fallback and must be paired with that renderer. Verify with the same-position Glass/Frost comparison and a grid; cancellation restores the drag start and keyboard controls offer equivalent actions. Pinned references: rdev https://github.com/rdev/liquid-glass-react/tree/ac48eab18d1f7f444ae30002d240cae29c863a21; glassy https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5; shuding https://github.com/shuding/liquid-glass/tree/a2d2e847f793430e3409a52927af815a23f4d372. All are MIT; retain full notices when copying or adapting. StyleKit includes the glassy MIT notice for its adapted optical profile. Generic blur support does not establish SVG backdrop support in Safari/Firefox: use an explicit scene renderer when refraction there is required, otherwise label the fallback.\n\n## Quick Start\n\n```css\n\n:root {\n  /* Colors */\n  --color-paper: #F3F2ED;\n  --color-ink: #202929;\n  --color-glass-scene: #25414A;\n  --color-glass-mist: #E4EFEB;\n  --color-glass-glint: #FFFFFF;\n  --color-focus: #557B79;\n\n  /* Typography — Font Families */\n  --font-sans: 'System UI', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n\n  /* Typography — Scale */\n  --text-display: 56px;\n  --leading-display: 1.05;\n  --tracking-display: -0.045em;\n  --text-heading-lg: 40px;\n  --leading-heading-lg: 1.12;\n  --tracking-heading-lg: -0.035em;\n  --text-heading: 28px;\n  --leading-heading: 1.2;\n  --text-subheading: 20px;\n  --leading-subheading: 1.35;\n  --text-body-lg: 16px;\n  --leading-body-lg: 1.55;\n  --text-body: 14px;\n  --leading-body: 1.5;\n  --text-label: 12px;\n  --leading-label: 1.35;\n  --tracking-label: 0.025em;\n\n  /* Typography — Weights */\n  --font-weight-regular: 400;\n  --font-weight-medium: 500;\n  --font-weight-semibold: 600;\n\n  /* Spacing */\n  --spacing-unit: 8px;\n  --spacing-4: 4px;\n  --spacing-8: 8px;\n  --spacing-12: 12px;\n  --spacing-16: 16px;\n  --spacing-24: 24px;\n  --spacing-32: 32px;\n  --spacing-48: 48px;\n  --spacing-64: 64px;\n  --spacing-88: 88px;\n\n  /* Layout */\n  --page-max-width: 1120px;\n  --section-gap: 88px;\n  --card-padding: 24px;\n  --element-gap: 16px;\n  --density: comfortable;\n\n  /* Border Radius */\n  --radius-buttons-and-navigation: 999px;\n  --radius-search-and-segmented-controls: 999px;\n  --radius-cards: 24px;\n  --radius-menus-and-sheets: 28px;\n\n  /* Surfaces */\n  --surface-paper-canvas: #F3F2ED;\n  --surface-clear-glass: rgba(255, 255, 255, 0.12);\n  --surface-tinted-glass: rgba(239, 245, 242, 0.86);\n  --surface-solid-content: #FCFCFA;\n}\n\n```\n"
+  },
+  "schemaVersion": "stylekit-brief-v1",
+  "slug": "liquid-glass",
+  "name": "液态玻璃",
+  "nameEn": "Liquid Glass",
+  "category": "modern",
+  "styleType": "visual",
+  "description": "Clear glass floats above the content, bending detail near a fine white rim. Floating navigation, search, and controls compress on press, stretch with the gesture, and spring back on release.",
+  "tags": [
+    "brand-inspired"
+  ],
+  "keywords": [
+    "liquid glass",
+    "Apple Liquid Glass",
+    "transparent material",
+    "glassmorphism",
+    "optical refraction",
+    "floating dock",
+    "thin specular rim",
+    "spring motion"
+  ],
+  "philosophy": "Glass is the control layer. Lay out sharp content first, then float the navigation, search, and controls that people need above it. Glass borrows color from the scene, and a fine glint gives the rim depth. Bend the backdrop near the edge and keep its original texture recognizable in the center.\n\nUse three surfaces: clear glass for compact controls over richly textured scenes, tinted glass for menus, search, and settings, and solid surfaces for reading, lists, and tables. Motion follows the gesture: press to compress, drag to stretch, release to settle.",
+  "aiRules": "# Liquid Glass · Implementation Rules\n\n## Materials and Layers\n- Build the content layer first, then float glass where people act. Set reading content in ink #202929 on paper #f3f2ed or white.\n- Give the glass recognizable detail: a #25414a contour scene, a photograph, or scrolling content. The glass borrows the scene color.\n- Use clear glass on compact controls over tested, contrast-safe media. Keep the center lightly blurred and use a roughly 1px directional white glint near the rim.\n- Use tinted glass for labeled search, menus, and settings. Preserve text contrast before increasing transparency.\n- Keep articles, data, lists, and reading cards on solid surfaces. Do not coat every container in glass.\n\n## Optical Implementation\n- On compatible Chromium engines, real SVG backdrop displacement is required by default; translucent fill plus blur alone is not Liquid Glass. Generate a narrow curved rim from surface normals and a Snell refraction profile, with a fully neutral center. Subtle RGB dispersion is allowed. Filter the backdrop only and keep the interactive foreground sharp.\n- Enable refraction only after checking support and preparing the map. Approximate the material with about 4px blur for clear and 12px for tinted where SVG refraction does not work. Use solid fill when no backdrop filter is available.\n- Set readable opaque colors first and enhance progressively. Test with straight lines and both light and dark backgrounds. A colorful outline is not refraction.\n\n## Components and Interaction\n- Float one capsule shell around dock items. Use semantic navigation or pressed buttons, and make selection visible in shape or position. Stretch the shared lens along the drag and settle on release; offer click and keyboard selection too.\n- Use capsules for short controls and inputs and 22–28px corners for panels. Compress in about 110ms and settle in about 420ms. Allow at least 44px for touch targets.\n- Keep visible input labels. Close overlays with Escape and return focus to the trigger; disabled actions must not fire.\n- Check text against the actual backdrop (at least 4.5:1 for normal text). Give focus a visible outline. Remove stretch and bounce in reduced-motion mode and use solid fills for reduced transparency or forced colors.\n- Demonstrate the material through working background choices, refraction strength, and a clear/frost comparison at the same lens position. Move the lens without regenerating its map. Cancelled gestures, lost capture, and Escape restore the starting position; offer arrow keys and a center action. Do not pad the showcase with unconnected playback or placeholder features.\n- Avoid neon headlines, painted rainbow rims, page-wide heavy blur, idle wobble, glowing type, and redundant layered filters.\n- CSS tokens/recipes are fallback skins and must be paired with the shared LiquidGlass renderer. Pinned references: rdev/liquid-glass-react@ac48eab18d1f7f444ae30002d240cae29c863a21; 9und30/glassy-liquid@2361eb1f03979703db988180028ccc6d5fc23fe5; shuding/liquid-glass@a2d2e847f793430e3409a52927af815a23f4d372. Retain full MIT notices when copying or adapting.",
+  "doList": [
+    "Place floating navigation and key controls in the glass layer; keep reading and long lists on solid surfaces.",
+    "Keep recognizable detail at the center, concentrating neutral refraction and a roughly 1px white glint near the rim.",
+    "Increase tint over bright, busy, or changing scenes to preserve readable labels and visible focus.",
+    "Use capsules for compact controls and 22–28px corners for overlays. Share one moving selection lens in the dock.",
+    "Compress in about 110ms and settle in about 420ms; support keyboard and touch.",
+    "Provide still and opaque alternatives; retain tint, a fine rim, and contrast when live refraction is unavailable."
+  ],
+  "dontList": [
+    "Avoid neon headlines, painted rainbow borders, glowing outlines, and exaggerated RGB separation; very subtle optical dispersion is allowed.",
+    "Do not give every card or every dock item its own layer of glass.",
+    "Do not erase the backdrop with heavy blur or describe CSS blur as live refraction.",
+    "Do not distort foreground text or loop motion; do not use color alone for selected, disabled, or focused states.",
+    "Do not put clear white-label controls over a bright backdrop without contrast support, or make dragging the only way to act."
+  ],
+  "colors": {
+    "primary": "#f3f2ed",
+    "secondary": "#202929",
+    "accent": [
+      "#25414a",
+      "#e4efeb",
+      "#c7e4e5",
+      "#557b79"
+    ]
+  },
+  "globalCss": "/* Liquid Glass fallback skin. Live rim refraction requires the shared LiquidGlass renderer. Use .liquid-system on the owning region. */\n.liquid-system {\n  --liquid-paper: #f3f2ed;\n  --liquid-ink: #202929;\n  --liquid-muted: #4c5d57;\n  --liquid-scene: #25414a;\n  --liquid-glint: rgb(255 255 255 / 62%);\n  --liquid-rim: rgb(255 255 255 / 25%);\n  --liquid-clear-fill: rgb(15 25 32 / 21%);\n  --liquid-tinted-fill: rgb(17 29 37 / 88%);\n  --liquid-opaque: #20343b;\n  --liquid-on-glass: #fff;\n  --liquid-selection: rgb(255 255 255 / 18%);\n  --liquid-placeholder: #d5e0e0;\n  --liquid-focus: #c7e4e5;\n  --liquid-focus-on-paper: #557b79;\n  --liquid-panel-radius: 24px;\n  --liquid-press: 110ms;\n  --liquid-release: 420ms cubic-bezier(.26, 1.55, .52, 1);\n  color: var(--liquid-ink);\n  background: var(--liquid-paper);\n  font-family: system-ui, sans-serif;\n}\n\n.liquid-system [data-liquid-tone=\"light\"] {\n  --liquid-clear-fill: rgb(243 242 237 / 68%);\n  --liquid-tinted-fill: rgb(243 242 237 / 92%);\n  --liquid-opaque: #f3f2ed;\n  --liquid-on-glass: #202929;\n  --liquid-selection: rgb(32 41 41 / 12%);\n  --liquid-placeholder: #4c5d57;\n  --liquid-focus: var(--liquid-focus-on-paper);\n}\n\n.liquid-scene {\n  display: grid;\n  justify-items: start;\n  align-content: center;\n  min-block-size: 18rem;\n  gap: 1rem;\n  padding: clamp(1.5rem, 5vw, 4rem);\n  border-radius: var(--liquid-panel-radius);\n  color: #fff;\n  background:\n    repeating-linear-gradient(163deg, transparent 0 19px, rgb(221 239 234 / 16%) 20px 21px),\n    linear-gradient(140deg, #18262e, var(--liquid-scene) 62%, #486d72);\n}\n\n.liquid-kicker {\n  margin: 0;\n  font-size: .75rem;\n  font-weight: 600;\n  letter-spacing: .08em;\n}\n\n.liquid-glass {\n  --liquid-fill: var(--liquid-clear-fill);\n  --liquid-blur: blur(4px);\n  position: relative;\n  box-sizing: border-box;\n  border: 1px solid var(--liquid-rim);\n  border-radius: var(--liquid-panel-radius);\n  color: var(--liquid-on-glass);\n  background-color: var(--liquid-opaque);\n  box-shadow: inset 0 1px 0 var(--liquid-glint), 0 8px 24px -18px rgb(8 24 38 / 55%);\n}\n\n.liquid-glass--tinted {\n  --liquid-fill: var(--liquid-tinted-fill);\n  --liquid-blur: blur(12px);\n}\n\n@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {\n  .liquid-glass {\n    background-color: var(--liquid-fill);\n    -webkit-backdrop-filter: var(--liquid-blur);\n    backdrop-filter: var(--liquid-blur);\n  }\n}\n\n/* Only opt in after verifying SVG backdrop support and attaching a live lens map. */\n.liquid-glass[data-liquid-optics=\"svg\"] {\n  backdrop-filter: var(--liquid-refraction-filter, var(--liquid-blur));\n}\n\n.liquid-content {\n  padding: clamp(1rem, 3vw, 2rem);\n  border: 1px solid #d9e0db;\n  border-radius: var(--liquid-panel-radius);\n  background: #fff;\n  color: var(--liquid-ink);\n}\n\n.liquid-dock {\n  display: inline-flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  max-inline-size: 100%;\n  padding: 5px;\n  border-radius: 999px;\n}\n\n.liquid-button,\n.liquid-input {\n  box-sizing: border-box;\n  min-block-size: 44px;\n  border-radius: 999px;\n  padding: .625rem 1rem;\n  font: inherit;\n}\n\n.liquid-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  color: inherit;\n  text-decoration: none;\n  cursor: pointer;\n}\n\n.liquid-button[aria-current]:not([aria-current=\"false\"]),\n.liquid-button[aria-pressed=\"true\"] {\n  background: var(--liquid-selection);\n  box-shadow: inset 0 1px 0 var(--liquid-glint);\n}\n\n.liquid-pressable {\n  transition: transform var(--liquid-release);\n}\n\n.liquid-pressable:active:not(:disabled) {\n  transform: scale(.97, .92);\n  transition-duration: var(--liquid-press);\n}\n\n.liquid-button:disabled {\n  opacity: .55;\n  cursor: not-allowed;\n}\n\n.liquid-field {\n  display: grid;\n  gap: .375rem;\n}\n\n.liquid-input {\n  inline-size: 100%;\n}\n\n.liquid-input::placeholder {\n  color: var(--liquid-placeholder);\n  opacity: 1;\n}\n\n.liquid-content :focus-visible {\n  outline: 2px solid var(--liquid-focus-on-paper);\n  outline-offset: 3px;\n}\n\n.liquid-button:focus-visible,\n.liquid-input:focus-visible {\n  outline: 2px solid var(--liquid-focus);\n  outline-offset: 3px;\n}\n\n.liquid-system[data-liquid-transparency=\"reduce\"] .liquid-glass {\n  -webkit-backdrop-filter: none;\n  backdrop-filter: none;\n  background-color: var(--liquid-opaque);\n}\n\n@media (prefers-reduced-transparency: reduce) {\n  .liquid-system .liquid-glass {\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n    background-color: var(--liquid-opaque);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .liquid-system .liquid-pressable {\n    transition: none;\n  }\n  .liquid-system .liquid-pressable:active {\n    transform: none;\n  }\n}\n\n@media (forced-colors: active) {\n  .liquid-system .liquid-glass {\n    border: 1px solid ButtonText;\n    color: ButtonText;\n    background: ButtonFace;\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n    box-shadow: none;\n  }\n  .liquid-button[aria-current]:not([aria-current=\"false\"]),\n  .liquid-button[aria-pressed=\"true\"] {\n    outline: 1px solid Highlight;\n    outline-offset: -2px;\n  }\n  .liquid-button:focus-visible,\n  .liquid-input:focus-visible {\n    outline-color: Highlight;\n  }\n}",
+  "components": {
+    "button": {
+      "name": "玻璃按钮",
+      "nameEn": "Glass Button",
+      "description": "胶囊形操作按钮，细高光，按下轻压，适合在深色场景上操作。",
+      "descriptionEn": "A tinted capsule over a dark scene with a fine rim and tactile press.",
+      "code": "import { LiquidGlass } from \"@/components/liquid-glass/liquid-glass\";\n\n<LiquidGlass appearance=\"clear\" radius={999} className=\"inline-block text-white\"\n  settings={{ refraction: 62, depth: 40, spread: 52, dispersion: 5, frost: 1.1, light: 72 }}\n  tint=\"rgba(20,43,54,0.64)\">\n  <button type=\"button\" className=\"liquid-button liquid-pressable\">查看场景</button>\n</LiquidGlass>"
+    },
+    "card": {
+      "name": "玻璃信息卡",
+      "nameEn": "Glass Info Card",
+      "description": "短信息浮在清透玻璃上，背景只在边缘弯折；长篇正文使用实体阅读面板。",
+      "descriptionEn": "A clear glass card for concise information, with refraction at the rim. Keep long-form reading on a solid surface.",
+      "code": "import { LiquidGlass } from \"@/components/liquid-glass/liquid-glass\";\n\n<LiquidGlass appearance=\"clear\" radius={24} className=\"max-w-72 text-[#17374c]\"\n  settings={{ refraction: 62, depth: 40, spread: 52, dispersion: 5, frost: 1.1, light: 72 }}\n  tint=\"rgba(240,250,255,0.065)\" contentClassName=\"min-h-36 px-5 py-4\">\n  <article>\n    <h2 className=\"font-sans text-base font-semibold\">冰河湖的光</h2>\n    <p className=\"mt-1 text-xs\">冰岛 · 杰古沙龙冰河湖</p>\n  </article>\n</LiquidGlass>"
+    },
+    "input": {
+      "name": "玻璃搜索",
+      "nameEn": "Glass Search",
+      "description": "着色胶囊保持输入文字清晰，始终提供可见标签和键盘焦点。",
+      "descriptionEn": "Tinted search keeps entered text crisp and shows a visible label and keyboard focus.",
+      "code": "import { LiquidGlass } from \"@/components/liquid-glass/liquid-glass\";\n\n<label className=\"liquid-field\">\n  <span>搜索场景</span>\n  <LiquidGlass appearance=\"clear\" radius={999} className=\"text-white\"\n    settings={{ refraction: 62, depth: 40, spread: 52, dispersion: 5, frost: 1.1, light: 72 }}\n    tint=\"rgba(20,43,54,0.72)\">\n    <input className=\"liquid-input\" type=\"search\" placeholder=\"例如：潮汐\" />\n  </LiquidGlass>\n</label>"
+    },
+    "nav": {
+      "name": "浮动底栏",
+      "nameEn": "Floating Dock",
+      "description": "共用一块清透玻璃，选中项有胶囊形轮廓和语义状态。",
+      "descriptionEn": "One clear shell for navigation with a capsule and semantic current state.",
+      "code": "import { LiquidGlass } from \"@/components/liquid-glass/liquid-glass\";\n\n<LiquidGlass appearance=\"clear\" radius={999} className=\"inline-block text-white\"\n  settings={{ refraction: 62, depth: 40, spread: 52, dispersion: 5, frost: 1.1, light: 72 }}\n  tint=\"rgba(20,43,54,0.64)\">\n  <nav className=\"liquid-dock\" aria-label=\"场景导航\">\n    <a href=\"#tide\" className=\"liquid-button\" aria-current=\"page\">潮汐</a>\n    <a href=\"#ridge\" className=\"liquid-button\">山脊</a>\n    <a href=\"#rain\" className=\"liquid-button\">细雨</a>\n  </nav>\n</LiquidGlass>"
+    },
+    "hero": {
+      "name": "光学场景",
+      "nameEn": "Optical Scene",
+      "description": "让等高线经过玻璃下面，保留清晰的标题和足够的控件对比度。",
+      "descriptionEn": "Run contours underneath the glass and keep headings and control contrast sharp.",
+      "code": "import { LiquidGlass } from \"@/components/liquid-glass/liquid-glass\";\n\n<section className=\"liquid-scene\" id=\"tide\">\n  <p className=\"liquid-kicker\">光学场景</p>\n  <h1>潮汐</h1>\n  <LiquidGlass appearance=\"clear\" radius={999} tint=\"rgba(20,43,54,0.64)\">\n    <a className=\"liquid-button\" href=\"#scenes\">浏览场景</a>\n  </LiquidGlass>\n</section>"
+    },
+    "footer": {
+      "name": "实体页脚",
+      "nameEn": "Solid Footer",
+      "description": "页脚使用与内容一致的实体材质，为信息留出清晰的收尾。",
+      "descriptionEn": "Close the experience on the same solid material as the reading layer.",
+      "code": "<footer className=\"liquid-content\" id=\"scenes\">\n  <p>场景资料库</p>\n  <a href=\"#tide\">回到潮汐</a>\n</footer>"
+    }
+  },
+  "variants": [],
+  "tokens": {
+    "border": {
+      "width": "border",
+      "color": "border-white/24",
+      "radius": "rounded-[24px]",
+      "style": "border-solid"
+    },
+    "shadow": {
+      "sm": "shadow-[0_2px_8px_rgba(8,24,50,0.08)]",
+      "md": "shadow-[0_8px_22px_rgba(8,24,50,0.12)]",
+      "lg": "shadow-[0_12px_32px_rgba(8,24,50,0.16)]",
+      "none": "shadow-none",
+      "hover": "hover:shadow-[0_14px_32px_rgba(8,24,50,0.16)]",
+      "focus": "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#557b79] dark:focus-visible:ring-[#c7e4e5]",
+      "colored": {
+        "inner": "[box-shadow:inset_0_1px_0_rgba(255,255,255,0.48)]",
+        "teal": "shadow-[0_8px_24px_rgba(37,65,74,0.14)]"
+      }
+    },
+    "interaction": {
+      "transition": "transition-[transform,background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
+      "active": "active:duration-[110ms] active:scale-[0.985] active:translate-y-px motion-reduce:active:duration-0 motion-reduce:active:scale-100 motion-reduce:active:translate-y-0",
+      "hoverOpacity": "hover:bg-[#25414a]/95"
+    },
+    "typography": {
+      "heading": "font-medium tracking-[-0.025em] text-[#202929]",
+      "body": "font-sans text-[#202929]",
+      "mono": "font-mono tabular-nums text-[#25414a]",
+      "sizes": {
+        "hero": "text-5xl md:text-7xl lg:text-8xl",
+        "h1": "text-4xl md:text-5xl",
+        "h2": "text-3xl md:text-4xl",
+        "h3": "text-xl md:text-2xl",
+        "body": "text-sm md:text-base",
+        "small": "text-xs md:text-sm"
+      },
+      "subtitle": "font-medium text-[#4c5d57]"
+    },
+    "spacing": {
+      "section": "py-16 md:py-24",
+      "container": "px-6 md:px-8",
+      "card": "p-6 md:p-8",
+      "gap": {
+        "sm": "gap-4",
+        "md": "gap-6",
+        "lg": "gap-8"
+      }
+    },
+    "colors": {
+      "background": {
+        "primary": "bg-[#f3f2ed]",
+        "secondary": "bg-[#e4efeb]",
+        "accent": [
+          "bg-[#e4efeb]",
+          "bg-white",
+          "bg-[#c7e4e5]"
+        ]
+      },
+      "text": {
+        "primary": "text-[#202929]",
+        "secondary": "text-[#25414a]",
+        "muted": "text-[#4c5d57]"
+      },
+      "button": {
+        "primary": "bg-[#25414a]/85 text-white border border-white/25 backdrop-blur-[10px]",
+        "secondary": "bg-[#25414a] text-white border border-white/24"
+      }
+    },
+    "forbidden": {
+      "classes": [
+        "bg-[#ff2d92]",
+        "bg-[#a855f7]",
+        "bg-[#4ecdc4]",
+        "text-[#ff2d92]",
+        "text-[#a855f7]",
+        "from-[#ff6b6b]",
+        "via-[#4ecdc4]",
+        "to-[#a855f7]",
+        "backdrop-saturate-[1.8]",
+        "backdrop-saturate-200"
+      ],
+      "patterns": [
+        "(?:^|:)(?:from|via|to)-\\[#(?:ff6b6b|ff2d92|a855f7|4ecdc4)",
+        "^backdrop-saturate-",
+        "^text-transparent$"
+      ],
+      "reasons": {
+        "bg-[#ff2d92]": "Use muted glass tints and the teal scene palette, not neon surfaces.",
+        "bg-[#a855f7]": "The material uses neutral light, not purple neon surfaces.",
+        "bg-[#4ecdc4]": "Keep cyan as a restrained highlight rather than a filled surface.",
+        "text-[#ff2d92]": "Keep interface text neutral and readable.",
+        "text-[#a855f7]": "Keep interface text neutral and readable.",
+        "from-[#ff6b6b]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+        "via-[#4ecdc4]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+        "to-[#a855f7]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+        "backdrop-saturate-[1.8]": "Keep colors from the scene natural instead of boosting saturation.",
+        "backdrop-saturate-200": "Keep colors from the scene natural instead of boosting saturation."
+      }
+    },
+    "required": {
+      "button": [
+        "relative",
+        "inline-flex",
+        "items-center",
+        "justify-center",
+        "min-h-[44px]",
+        "min-w-[44px]",
+        "rounded-full",
+        "border",
+        "backdrop-blur-[10px]",
+        "transition-[transform,background-color,border-color,box-shadow]",
+        "duration-[420ms]",
+        "active:duration-[110ms]",
+        "active:scale-[0.985]",
+        "motion-reduce:transition-none"
+      ],
+      "card": [
+        "relative",
+        "rounded-[24px]",
+        "border",
+        "shadow-[0_12px_32px_rgba(8,24,50,0.12)]",
+        "transition-[transform,background-color,border-color,box-shadow]",
+        "duration-[420ms]",
+        "motion-reduce:transition-none"
+      ],
+      "input": [
+        "w-full",
+        "min-h-[44px]",
+        "rounded-full",
+        "border",
+        "backdrop-blur-[12px]",
+        "focus:outline-none",
+        "transition-[background-color,border-color,box-shadow]",
+        "duration-[420ms]",
+        "motion-reduce:transition-none"
+      ]
+    }
+  },
+  "recipes": {
+    "button": {
+      "id": "button",
+      "name": "Button",
+      "nameZh": "按钮",
+      "description": "CSS fallback skin for a tinted pill; pair with LiquidGlass for real edge refraction, a sharp label, and tactile press",
+      "skeleton": {
+        "element": "button",
+        "baseClasses": [
+          "relative",
+          "isolate inline-flex items-center justify-center gap-2 select-none",
+          "min-h-[44px] min-w-[44px]",
+          "font-medium",
+          "backdrop-blur-[10px] rounded-full border text-white",
+          "shadow-[0_4px_16px_rgba(8,24,50,0.16)]",
+          "transition-[transform,background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+          "active:duration-[110ms] active:scale-[0.985] active:translate-y-px",
+          "motion-reduce:transition-none motion-reduce:active:duration-0 motion-reduce:active:scale-100 motion-reduce:active:translate-y-0",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#557b79] dark:focus-visible:ring-[#c7e4e5]"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "size",
+          "label": "Size",
+          "labelZh": "尺寸",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "px-4 py-2 text-sm"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "px-5 py-2.5 md:px-6 md:py-3 text-sm md:text-base"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "px-6 py-3 md:px-8 md:py-4 text-base md:text-lg"
+            }
+          ],
+          "default": "md"
+        },
+        {
+          "id": "fullWidth",
+          "label": "Full Width",
+          "labelZh": "全宽",
+          "type": "boolean",
+          "default": false,
+          "trueClasses": "w-full"
+        }
+      ],
+      "variants": {
+        "primary": {
+          "id": "primary",
+          "label": "Tinted",
+          "labelZh": "柔色玻璃",
+          "classes": [
+            "bg-white/12 border-white/25"
+          ]
+        },
+        "secondary": {
+          "id": "secondary",
+          "label": "Clear",
+          "labelZh": "清透玻璃",
+          "classes": [
+            "bg-white/5 border-white/25"
+          ]
+        },
+        "accent": {
+          "id": "accent",
+          "label": "Solid",
+          "labelZh": "实色",
+          "classes": [
+            "bg-[#25414a] border-white/28"
+          ]
+        },
+        "outline": {
+          "id": "outline",
+          "label": "Outline",
+          "labelZh": "轮廓",
+          "classes": [
+            "bg-transparent",
+            "border-white/45"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "icon",
+          "label": "Icon",
+          "labelZh": "图标",
+          "required": false,
+          "type": "icon"
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "labelZh": "文字",
+          "required": true,
+          "default": "Click Me",
+          "type": "text"
+        }
+      ],
+      "states": {
+        "hover": [
+          "hover:bg-white/16 hover:border-white/40 hover:shadow-[0_8px_22px_rgba(8,24,50,0.18)]"
+        ],
+        "active": [
+          "active:duration-[110ms] active:scale-[0.985] active:translate-y-px"
+        ],
+        "focus": [
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#557b79] dark:focus-visible:ring-[#c7e4e5]"
+        ],
+        "disabled": [
+          "opacity-50 cursor-not-allowed"
+        ]
+      }
+    },
+    "card": {
+      "id": "card",
+      "name": "Card",
+      "nameZh": "卡片",
+      "description": "Solid reading card; clear/tinted variants are CSS fallback skins and require the shared LiquidGlass renderer for live curved-rim refraction",
+      "skeleton": {
+        "element": "div",
+        "baseClasses": [
+          "relative",
+          "rounded-[24px] border",
+          "shadow-[0_12px_32px_rgba(8,24,50,0.12)]",
+          "transition-[transform,background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "padding",
+          "label": "Padding",
+          "labelZh": "内边距",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "p-4 md:p-5"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "p-5 md:p-7"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "p-6 md:p-8"
+            }
+          ],
+          "default": "md"
+        },
+        {
+          "id": "interactive",
+          "label": "Interactive",
+          "labelZh": "可交互",
+          "type": "boolean",
+          "default": true,
+          "trueClasses": "motion-safe:hover:-translate-y-0.5 cursor-pointer"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Solid",
+          "labelZh": "实色",
+          "classes": [
+            "bg-[#f3f2ed] border-[#557b79]/18 text-[#202929]"
+          ]
+        },
+        "light": {
+          "id": "light",
+          "label": "Clear",
+          "labelZh": "清透玻璃",
+          "classes": [
+            "bg-white/10 border-white/35 text-white backdrop-blur-[8px]"
+          ]
+        },
+        "dark": {
+          "id": "dark",
+          "label": "Tinted",
+          "labelZh": "柔色玻璃",
+          "classes": [
+            "bg-[#202929]/78 border-white/24 text-white backdrop-blur-[12px]"
+          ]
+        },
+        "accent": {
+          "id": "accent",
+          "label": "Deep Teal",
+          "labelZh": "深青玻璃",
+          "classes": [
+            "bg-[#25414a]/86 border-white/28 text-white backdrop-blur-[12px]"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "title",
+          "label": "Title",
+          "labelZh": "标题",
+          "required": false,
+          "default": "Card Title",
+          "type": "text"
+        },
+        {
+          "id": "children",
+          "label": "Content",
+          "labelZh": "内容",
+          "required": true,
+          "default": "Card content goes here",
+          "type": "children"
+        }
+      ],
+      "states": {
+        "hover": [
+          "motion-safe:hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(8,24,50,0.16)]"
+        ],
+        "active": [
+          "active:duration-[110ms] active:scale-[0.995] active:translate-y-px motion-reduce:active:scale-100 motion-reduce:active:translate-y-0"
+        ]
+      }
+    },
+    "input": {
+      "id": "input",
+      "name": "Input",
+      "nameZh": "输入框",
+      "description": "CSS fallback skin for a tinted search field; the outer LiquidGlass renderer supplies refraction while input text stays sharp",
+      "skeleton": {
+        "element": "input",
+        "baseClasses": [
+          "w-full",
+          "min-h-[44px]",
+          "backdrop-blur-[12px]",
+          "rounded-full border",
+          "focus:outline-none",
+          "transition-[background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "size",
+          "label": "Size",
+          "labelZh": "尺寸",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "px-3 py-2 text-sm"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "px-4 py-2.5 md:px-5 md:py-3 text-sm md:text-base"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "px-5 py-3 md:px-6 md:py-4 text-base md:text-lg"
+            }
+          ],
+          "default": "md"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Tinted",
+          "labelZh": "柔色玻璃",
+          "classes": [
+            "bg-white/12 border-white/24 text-white placeholder:text-white/60"
+          ]
+        },
+        "filled": {
+          "id": "filled",
+          "label": "Solid",
+          "labelZh": "实色",
+          "classes": [
+            "bg-[#f3f2ed] border-[#557b79]/24 text-[#202929] placeholder:text-[#557b79]"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "placeholder",
+          "label": "Placeholder",
+          "labelZh": "占位符",
+          "required": false,
+          "default": "Search...",
+          "type": "text"
+        }
+      ],
+      "states": {
+        "focus": [
+          "focus:border-[#557b79] focus-visible:ring-2 focus-visible:ring-[#557b79] dark:focus-visible:border-[#c7e4e5] dark:focus-visible:ring-[#c7e4e5]"
+        ],
+        "disabled": [
+          "opacity-50 cursor-not-allowed"
+        ]
+      }
+    },
+    "glassPanel": {
+      "id": "glassPanel",
+      "name": "Glass Panel",
+      "nameZh": "玻璃面板",
+      "description": "Tinted fallback panel for controls and popovers; the shared LiquidGlass renderer is required on compatible engines",
+      "skeleton": {
+        "element": "div",
+        "baseClasses": [
+          "relative",
+          "bg-[#202929]/78 backdrop-blur-[12px]",
+          "rounded-[28px] border border-white/24 text-white",
+          "shadow-[0_12px_36px_rgba(8,24,50,0.14)]",
+          "[box-shadow:inset_0_1px_0_rgba(255,255,255,0.38)]"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "padding",
+          "label": "Padding",
+          "labelZh": "内边距",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "p-6 md:p-8"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "p-8 md:p-12"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "p-10 md:p-16"
+            }
+          ],
+          "default": "md"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Tinted",
+          "labelZh": "柔色玻璃",
+          "classes": []
+        }
+      },
+      "slots": [
+        {
+          "id": "children",
+          "label": "Content",
+          "labelZh": "内容",
+          "required": true,
+          "type": "children"
+        }
+      ],
+      "states": {}
+    },
+    "refractionBadge": {
+      "id": "refractionBadge",
+      "name": "Refraction Badge",
+      "nameZh": "折射徽章",
+      "description": "CSS fallback badge skin with status tint; use LiquidGlass for optical refraction, and keep this noninteractive label separate from control hit areas",
+      "skeleton": {
+        "element": "div",
+        "baseClasses": [
+          "relative inline-flex items-center gap-1.5",
+          "backdrop-blur-[8px] rounded-full border text-white",
+          "[box-shadow:inset_0_1px_0_rgba(255,255,255,0.42)]"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "size",
+          "label": "Size",
+          "labelZh": "尺寸",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "px-2.5 py-1 text-xs"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "px-4 py-1.5 text-sm"
+            }
+          ],
+          "default": "sm"
+        },
+        {
+          "id": "pulse",
+          "label": "Pulse Animation",
+          "labelZh": "脉冲动画",
+          "type": "boolean",
+          "default": false,
+          "trueClasses": "motion-safe:animate-[pulse_420ms_ease-out_1]"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Clear",
+          "labelZh": "清透玻璃",
+          "classes": [
+            "bg-white/12 border-white/24"
+          ]
+        },
+        "success": {
+          "id": "success",
+          "label": "Success",
+          "labelZh": "成功",
+          "classes": [
+            "bg-[#35675c]/42 border-[#c7e4e5]/35"
+          ]
+        },
+        "warning": {
+          "id": "warning",
+          "label": "Warning",
+          "labelZh": "警告",
+          "classes": [
+            "bg-[#85714d]/50 border-[#e8dcc3]/40"
+          ]
+        },
+        "error": {
+          "id": "error",
+          "label": "Error",
+          "labelZh": "错误",
+          "classes": [
+            "bg-[#7b4844]/48 border-[#efd2ca]/38"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "icon",
+          "label": "Icon",
+          "labelZh": "图标",
+          "required": false,
+          "type": "icon"
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "labelZh": "文字",
+          "required": true,
+          "default": "Badge",
+          "type": "text"
+        }
+      ],
+      "states": {}
+    },
+    "glassStack": {
+      "id": "glassStack",
+      "name": "Glass Stack",
+      "nameZh": "玻璃堆叠",
+      "description": "Layout-only fallback composition for stable content and one optical control layer; supply the LiquidGlass renderer for the glass layer",
+      "skeleton": {
+        "element": "div",
+        "baseClasses": [
+          "relative"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "layers",
+          "label": "Layers",
+          "labelZh": "层数",
+          "type": "select",
+          "options": [
+            {
+              "value": "3",
+              "label": "3 Layers",
+              "labelZh": "3层",
+              "classes": ""
+            },
+            {
+              "value": "4",
+              "label": "4 Layers",
+              "labelZh": "4层",
+              "classes": ""
+            },
+            {
+              "value": "5",
+              "label": "5 Layers",
+              "labelZh": "5层",
+              "classes": ""
+            }
+          ],
+          "default": "3"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Default",
+          "labelZh": "默认",
+          "classes": []
+        }
+      },
+      "slots": [
+        {
+          "id": "children",
+          "label": "Cards",
+          "labelZh": "卡片",
+          "required": true,
+          "type": "children"
+        }
+      ],
+      "states": {}
+    },
+    "nav": {
+      "id": "nav",
+      "name": "Navigation",
+      "nameZh": "导航栏",
+      "description": "Fallback navigation skin; wrap the navigation in LiquidGlass so compatible engines show real rim refraction",
+      "skeleton": {
+        "element": "nav",
+        "baseClasses": [
+          "mx-auto inline-flex w-fit max-w-full items-center gap-1 rounded-full",
+          "backdrop-blur-[8px] border px-2 py-1.5",
+          "[box-shadow:inset_0_1px_0_rgba(255,255,255,0.48),0_6px_22px_rgba(8,24,50,0.16)]"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "sticky",
+          "label": "Sticky",
+          "labelZh": "固定",
+          "type": "boolean",
+          "default": false,
+          "trueClasses": "fixed top-0 left-0 right-0 z-50"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Clear",
+          "labelZh": "清透玻璃",
+          "classes": [
+            "bg-white/10 border-white/26 text-white"
+          ]
+        },
+        "solid": {
+          "id": "solid",
+          "label": "Solid",
+          "labelZh": "实色",
+          "classes": [
+            "bg-[#f3f2ed]/95 border-[#557b79]/18 text-[#202929]"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "logo",
+          "label": "Logo",
+          "labelZh": "Logo",
+          "required": true,
+          "default": "BRAND",
+          "type": "text"
+        },
+        {
+          "id": "children",
+          "label": "Links",
+          "labelZh": "链接",
+          "required": false,
+          "type": "children"
+        }
+      ],
+      "states": {}
+    },
+    "toggle": {
+      "id": "toggle",
+      "name": "Toggle Switch",
+      "nameZh": "开关",
+      "description": "CSS fallback toggle skin with a 44px minimum button hit area around a smaller visual track; wire aria-pressed and onClick, and use LiquidGlass for optical refraction",
+      "skeleton": {
+        "element": "button",
+        "baseClasses": [
+          "relative",
+          "inline-grid min-h-[44px] min-w-[44px] place-items-center rounded-full border-0 bg-transparent p-0 text-white",
+          "before:pointer-events-none before:absolute before:left-1/2 before:top-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
+          "before:w-[var(--toggle-track-width)] before:h-[var(--toggle-track-height)] before:rounded-full before:border before:border-white/24 before:bg-white/12 before:backdrop-blur-[8px]",
+          "[&>*]:pointer-events-none [&>*]:absolute [&>*]:top-1/2 [&>*]:-translate-y-1/2 [&>*]:left-[calc((100%-var(--toggle-track-width))/2+2px)]",
+          "transition-[transform,background-color,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+          "active:duration-[110ms] active:scale-[0.98] active:translate-y-px",
+          "motion-reduce:transition-none motion-reduce:active:duration-0 motion-reduce:active:scale-100 motion-reduce:active:translate-y-0",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#557b79] dark:focus-visible:ring-[#c7e4e5]"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "size",
+          "label": "Size",
+          "labelZh": "尺寸",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "w-10 [--toggle-track-width:40px] [--toggle-track-height:24px]"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "w-12 [--toggle-track-width:48px] [--toggle-track-height:28px]"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "w-14 [--toggle-track-width:56px] [--toggle-track-height:32px]"
+            }
+          ],
+          "default": "md"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Default",
+          "labelZh": "默认",
+          "classes": []
+        }
+      },
+      "slots": [
+        {
+          "id": "thumb",
+          "label": "Thumb",
+          "labelZh": "滑块",
+          "required": true,
+          "type": "children"
+        }
+      ],
+      "states": {
+        "active": [
+          "[&.active]:before:bg-[#557b79]/82 [&[aria-pressed=true]]:before:bg-[#557b79]/82",
+          "[&.active]:before:border-[#c7e4e5]/72 [&[aria-pressed=true]]:before:border-[#c7e4e5]/72",
+          "[&.active>*]:translate-x-[calc(var(--toggle-track-width)-var(--toggle-track-height))] [&[aria-pressed=true]>*]:translate-x-[calc(var(--toggle-track-width)-var(--toggle-track-height))]"
+        ]
+      }
+    },
+    "slider": {
+      "id": "slider",
+      "name": "Slider",
+      "nameZh": "滑块",
+      "description": "CSS fallback visual track only; pair with a keyboard-accessible range input and at least a 44px hit area, and use LiquidGlass where optical refraction is needed",
+      "skeleton": {
+        "element": "div",
+        "baseClasses": [
+          "relative",
+          "h-2",
+          "bg-white/12 backdrop-blur-[8px]",
+          "rounded-full",
+          "border border-white/22",
+          "[box-shadow:inset_0_1px_0_rgba(255,255,255,0.42)]"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "width",
+          "label": "Width",
+          "labelZh": "宽度",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "w-32"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "w-48"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "w-64"
+            },
+            {
+              "value": "full",
+              "label": "Full",
+              "labelZh": "全宽",
+              "classes": "w-full"
+            }
+          ],
+          "default": "md"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Clear",
+          "labelZh": "清透玻璃",
+          "classes": []
+        },
+        "accent": {
+          "id": "accent",
+          "label": "Tinted",
+          "labelZh": "柔色玻璃",
+          "classes": [
+            "[&>.fill]:bg-[#c7e4e5]"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "fill",
+          "label": "Fill Track",
+          "labelZh": "填充轨道",
+          "required": true,
+          "type": "children"
+        }
+      ],
+      "states": {}
+    }
+  },
+  "readiness": {
+    "styleSlug": "liquid-glass",
+    "source": "fallback",
+    "themeModes": [
+      "light"
+    ],
+    "darkMode": {
+      "support": "missing",
+      "strategy": "fallback",
+      "guidance": [
+        "No curated dark-mode contract exists yet.",
+        "Create semantic dark tokens before shipping this style in a dark theme."
+      ]
+    },
+    "states": {
+      "default": {
+        "support": "complete",
+        "guidance": [
+          "Define a visible default state with semantic tokens, not one-off colors."
+        ]
+      },
+      "hover": {
+        "support": "complete",
+        "guidance": [
+          "Define a visible hover state with semantic tokens, not one-off colors."
+        ]
+      },
+      "focus-visible": {
+        "support": "complete",
+        "guidance": [
+          "Define a visible focus-visible state with semantic tokens, not one-off colors."
+        ]
+      },
+      "active": {
+        "support": "partial",
+        "guidance": [
+          "Provide a active state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "disabled": {
+        "support": "partial",
+        "guidance": [
+          "Provide a disabled state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "loading": {
+        "support": "partial",
+        "guidance": [
+          "Provide a loading state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "skeleton": {
+        "support": "partial",
+        "guidance": [
+          "Provide a skeleton state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "empty": {
+        "support": "partial",
+        "guidance": [
+          "Provide a empty state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "error": {
+        "support": "partial",
+        "guidance": [
+          "Provide a error state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "success": {
+        "support": "partial",
+        "guidance": [
+          "Provide a success state before production use; keep sizing stable across state changes."
+        ]
+      }
+    },
+    "components": {
+      "button": {
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "loading"
+        ],
+        "guidance": [
+          "Keep icon and label positions stable between default and loading states.",
+          "Disabled buttons need lower contrast but must remain readable."
+        ]
+      },
+      "input": {
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "disabled",
+          "error",
+          "success"
+        ],
+        "guidance": [
+          "Reserve vertical space for helper or error text to avoid layout shift.",
+          "Use focus-visible rings that remain legible against the style background."
+        ]
+      },
+      "card": {
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "loading",
+          "skeleton",
+          "empty"
+        ],
+        "guidance": [
+          "Card hover should clarify interactivity; static content cards do not need hover lift.",
+          "Skeletons should match the final card rhythm and aspect ratio."
+        ]
+      },
+      "form": {
+        "states": [
+          "default",
+          "focus-visible",
+          "disabled",
+          "loading",
+          "error",
+          "success"
+        ],
+        "guidance": [
+          "Show validation close to the field and include a page-level submit failure message.",
+          "Do not replace form content with a spinner unless the user can still see context."
+        ]
+      },
+      "table": {
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "loading",
+          "empty",
+          "error"
+        ],
+        "guidance": [
+          "Keep header, density, and horizontal scrolling predictable on mobile.",
+          "Empty and error rows should preserve table structure."
+        ]
+      },
+      "modal": {
+        "states": [
+          "default",
+          "focus-visible",
+          "loading",
+          "error",
+          "success"
+        ],
+        "guidance": [
+          "Trap focus, restore focus on close, and provide Escape plus explicit close controls.",
+          "Avoid long animated entrances; clarity matters more than spectacle."
+        ]
+      },
+      "toast": {
+        "states": [
+          "default",
+          "error",
+          "success"
+        ],
+        "guidance": [
+          "Use polite live-region behavior for non-critical updates.",
+          "Do not rely on color alone for success or error meaning."
+        ]
+      },
+      "empty-state": {
+        "states": [
+          "empty",
+          "loading",
+          "error"
+        ],
+        "guidance": [
+          "Give the user a specific next action, not generic explanatory copy.",
+          "Keep illustrations secondary to the task recovery path."
+        ]
+      }
+    },
+    "motion": {
+      "support": "partial",
+      "duration": "120-220ms",
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "reducedMotion": "Disable transform-based entrances and preserve opacity-only feedback.",
+      "guidance": [
+        "Use motion for feedback and hierarchy, not decoration.",
+        "Respect prefers-reduced-motion for all non-essential transitions."
+      ]
+    },
+    "accessibility": {
+      "support": "partial",
+      "focus": "Use a 2px visible focus-visible ring with offset from the component edge.",
+      "targetSize": "Interactive controls should be at least 44px tall on touch surfaces.",
+      "aria": "Use native controls first; add ARIA only for composite widgets.",
+      "guidance": [
+        "Check contrast in both light and dark modes.",
+        "Keyboard navigation must cover menus, dialogs, forms, and generated tables."
+      ]
+    },
+    "performance": {
+      "support": "fallback",
+      "costs": [
+        "No style-specific performance cost profile has been curated yet."
+      ],
+      "guidance": [
+        "Check heavy shadows, blur, large media, and scroll-linked effects manually.",
+        "Use explicit media dimensions and avoid layout-shifting hover states."
+      ]
+    },
+    "promptAddons": [
+      "Before production, add dark mode, loading, empty, error, disabled, success, hover, and focus-visible states.",
+      "Verify contrast, keyboard navigation, target size, and reduced-motion behavior manually."
+    ],
+    "coverage": {
+      "darkMode": 0,
+      "states": 79,
+      "motion": 70,
+      "accessibility": 70,
+      "performance": 35,
+      "overall": 51
+    }
+  },
+  "lintRules": {
+    "schemaVersion": "stylekit-lint-v1",
+    "sources": [
+      "tokens"
+    ],
+    "forbiddenClasses": [
+      {
+        "className": "bg-[#ff2d92]",
+        "reason": "Use muted glass tints and the teal scene palette, not neon surfaces.",
+        "source": "tokens"
+      },
+      {
+        "className": "bg-[#a855f7]",
+        "reason": "The material uses neutral light, not purple neon surfaces.",
+        "source": "tokens"
+      },
+      {
+        "className": "bg-[#4ecdc4]",
+        "reason": "Keep cyan as a restrained highlight rather than a filled surface.",
+        "source": "tokens"
+      },
+      {
+        "className": "text-[#ff2d92]",
+        "reason": "Keep interface text neutral and readable.",
+        "source": "tokens"
+      },
+      {
+        "className": "text-[#a855f7]",
+        "reason": "Keep interface text neutral and readable.",
+        "source": "tokens"
+      },
+      {
+        "className": "from-[#ff6b6b]",
+        "reason": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+        "source": "tokens"
+      },
+      {
+        "className": "via-[#4ecdc4]",
+        "reason": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+        "source": "tokens"
+      },
+      {
+        "className": "to-[#a855f7]",
+        "reason": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+        "source": "tokens"
+      },
+      {
+        "className": "backdrop-saturate-[1.8]",
+        "reason": "Keep colors from the scene natural instead of boosting saturation.",
+        "source": "tokens"
+      },
+      {
+        "className": "backdrop-saturate-200",
+        "reason": "Keep colors from the scene natural instead of boosting saturation.",
+        "source": "tokens"
+      }
+    ],
+    "forbiddenPatterns": [
+      {
+        "pattern": "(?:^|:)(?:from|via|to)-\\[#(?:ff6b6b|ff2d92|a855f7|4ecdc4)",
+        "flags": "",
+        "source": "tokens",
+        "reasons": {
+          "bg-[#ff2d92]": "Use muted glass tints and the teal scene palette, not neon surfaces.",
+          "bg-[#a855f7]": "The material uses neutral light, not purple neon surfaces.",
+          "bg-[#4ecdc4]": "Keep cyan as a restrained highlight rather than a filled surface.",
+          "text-[#ff2d92]": "Keep interface text neutral and readable.",
+          "text-[#a855f7]": "Keep interface text neutral and readable.",
+          "from-[#ff6b6b]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "via-[#4ecdc4]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "to-[#a855f7]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "backdrop-saturate-[1.8]": "Keep colors from the scene natural instead of boosting saturation.",
+          "backdrop-saturate-200": "Keep colors from the scene natural instead of boosting saturation."
+        }
+      },
+      {
+        "pattern": "^backdrop-saturate-",
+        "flags": "",
+        "source": "tokens",
+        "reasons": {
+          "bg-[#ff2d92]": "Use muted glass tints and the teal scene palette, not neon surfaces.",
+          "bg-[#a855f7]": "The material uses neutral light, not purple neon surfaces.",
+          "bg-[#4ecdc4]": "Keep cyan as a restrained highlight rather than a filled surface.",
+          "text-[#ff2d92]": "Keep interface text neutral and readable.",
+          "text-[#a855f7]": "Keep interface text neutral and readable.",
+          "from-[#ff6b6b]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "via-[#4ecdc4]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "to-[#a855f7]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "backdrop-saturate-[1.8]": "Keep colors from the scene natural instead of boosting saturation.",
+          "backdrop-saturate-200": "Keep colors from the scene natural instead of boosting saturation."
+        }
+      },
+      {
+        "pattern": "^text-transparent$",
+        "flags": "",
+        "source": "tokens",
+        "reasons": {
+          "bg-[#ff2d92]": "Use muted glass tints and the teal scene palette, not neon surfaces.",
+          "bg-[#a855f7]": "The material uses neutral light, not purple neon surfaces.",
+          "bg-[#4ecdc4]": "Keep cyan as a restrained highlight rather than a filled surface.",
+          "text-[#ff2d92]": "Keep interface text neutral and readable.",
+          "text-[#a855f7]": "Keep interface text neutral and readable.",
+          "from-[#ff6b6b]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "via-[#4ecdc4]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "to-[#a855f7]": "Liquid Glass uses a fine neutral rim, not rainbow borders.",
+          "backdrop-saturate-[1.8]": "Keep colors from the scene natural instead of boosting saturation.",
+          "backdrop-saturate-200": "Keep colors from the scene natural instead of boosting saturation."
+        }
+      }
+    ],
+    "required": {
+      "button": {
+        "classes": [
+          "relative",
+          "inline-flex",
+          "items-center",
+          "justify-center",
+          "min-h-[44px]",
+          "min-w-[44px]",
+          "rounded-full",
+          "border",
+          "backdrop-blur-[10px]",
+          "transition-[transform,background-color,border-color,box-shadow]",
+          "duration-[420ms]",
+          "active:duration-[110ms]",
+          "active:scale-[0.985]",
+          "motion-reduce:transition-none"
+        ],
+        "source": "tokens"
+      },
+      "card": {
+        "classes": [
+          "relative",
+          "rounded-[24px]",
+          "border",
+          "shadow-[0_12px_32px_rgba(8,24,50,0.12)]",
+          "transition-[transform,background-color,border-color,box-shadow]",
+          "duration-[420ms]",
+          "motion-reduce:transition-none"
+        ],
+        "source": "tokens"
+      },
+      "input": {
+        "classes": [
+          "w-full",
+          "min-h-[44px]",
+          "rounded-full",
+          "border",
+          "backdrop-blur-[12px]",
+          "focus:outline-none",
+          "transition-[background-color,border-color,box-shadow]",
+          "duration-[420ms]",
+          "motion-reduce:transition-none"
+        ],
+        "source": "tokens"
+      }
+    },
+    "exempt": [
+      "relative",
+      "inline-flex",
+      "items-center",
+      "justify-center",
+      "min-h-[44px]",
+      "min-w-[44px]",
+      "rounded-full",
+      "border",
+      "backdrop-blur-[10px]",
+      "transition-[transform,background-color,border-color,box-shadow]",
+      "duration-[420ms]",
+      "duration-[110ms]",
+      "scale-[0.985]",
+      "transition-none",
+      "rounded-[24px]",
+      "shadow-[0_12px_32px_rgba(8,24,50,0.12)]",
+      "w-full",
+      "backdrop-blur-[12px]",
+      "outline-none",
+      "transition-[background-color,border-color,box-shadow]"
+    ],
+    "unsupportedRules": []
+  },
+  "provenance": {
+    "source": "static",
+    "contentHash": "fnv1a32:015433a3",
+    "url": "https://www.stylekit.top/api/styles/liquid-glass/brief"
+  },
+  "_stylekitSource": {
+    "kind": "http-api",
+    "contract": "stylekit-brief-v1",
+    "url": "https://www.stylekit.top/api/styles/liquid-glass/brief",
+    "degraded": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "3 cards, exact M path, 3 sampling reads, 60x60 tables, 4 widths, no img/svg/blur/box-shadow",
+    "plate parallax: card -4px, plate 6->12px & .7->1, slot height constant",
+    "pointer spring scatter+settle; <=3 integer-snapped detection regions; reads stay 3",
+    "motion toggle aria-pressed; keyboard focus detections; paused stops rAF",
+    "DPR 2 doubles backing store; sampling reads remain 3",
+    "live DPR switch updates buffer without resampling",
+    "source dialog: exact path, pause while open, close resumes",
+    "prefers-reduced-motion: default static",
+    "mobile single column; touch spring feedback; tap navigates",
+    "card click navigates to profile/works/life; Enter navigates; source button stays",
+    "subpages carry original homepage copy and working links",
+    "no external requests; no console errors"
+  ],
+  "errors": [],
+  "external": []
+}

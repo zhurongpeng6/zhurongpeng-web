@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "default SVG edge refraction; scene-aware dock tint",
+    "110ms press compression and ~420ms settle",
+    "drag moves selected segment and release springs into section",
+    "light/dark scene adaptation and clear CTA refraction",
+    "tinted menu keyboard open/arrow/esc and focus return",
+    "clear/frosted same-position comparison; reduced-motion fallback and restore",
+    "mobile capsule dock tap navigation"
+  ],
+  "errors": []
+}

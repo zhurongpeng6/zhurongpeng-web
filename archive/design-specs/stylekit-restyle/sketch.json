@@ -1,0 +1,992 @@
+{
+  "designDocument": {
+    "schemaVersion": "stylekit-design-document-v1",
+    "fileName": "design.md",
+    "locale": "en",
+    "contentType": "text/markdown",
+    "url": "https://www.stylekit.top/api/design/sketch-style/design.md?locale=en",
+    "contentHash": "ade17e96a203936fce5746d054057fd24190a34f1ac5e04a08e35fb1693d9f7a",
+    "content": "# Sketch Style — Style Reference\n\n> Lines are not drawn straight: dashed, wavy, slightly crooked, as if sketched on paper in a hurry.\n\n**Theme:** light\n\nSketch Style is built on refusing precision. Every border is dashed or wavy, cards may tilt by a degree and straighten on hover, and shadows are cross-hatched rather than blurred. The paper is warm cream (#f5f0e8), the primary is pencil grey (#2c2c2c), and the four accents behave like coloured pencils — present but never saturated. Motion must stay short at 150 to 200ms, because a pencil's feedback is a mark being made, not a thing floating. The failure mode is regularity: make the irregularity too even and it becomes a pattern.\n\n## Colors\n\n| Name | Value | Token | Role |\n|---|---|---|---|\n| Pencil Grey | `#2c2c2c` | `--color-pencil` | Every line, text run and border — a warm-leaning grey that reads as a 2B pencil. |\n| Paper | `#f5f0e8` | `--color-paper` | The canvas — a yellow-leaning cream that reads as a sketchbook rather than white. |\n| Vermilion | `#e74c3c` | `--color-vermilion` | Highlights and corrections, like a red pen in the margin. |\n| Lake Blue | `#3498db` | `--color-lake-blue` | Links and secondary marks — the calmest of the coloured pencils. |\n| Grass | `#27ae60` | `--color-grass` | Completion and checks, on hand-drawn ticks and statuses. |\n| Amber | `#f39c12` | `--color-amber` | Annotation and highlight ground, used like a marker stripe. |\n\n## Typography\n\n### Caveat — Headings and hand-written annotations. The handwriting is the personality; without it only dashed borders remain.\n\n- **Substitute:** 'Comic Sans MS', 'Segoe Script', cursive\n- **Weights:** 400, 700\n- **Sizes:** 18, 22, 28, 40, 56\n- **Line height:** 1.15 (display), 1.2 (headings), 1.6 (body)\n- **Letter spacing:** 0.01em on display, 0.1em on uppercase labels\n\n### Georgia — Body copy. A serif reads longer than handwriting, setting up the contrast between written headings and printed text.\n\n- **Substitute:** 'Songti SC', serif\n- **Weights:** 400, 700\n- **Sizes:** 14, 16, 18\n- **Line height:** 1.4 (display), 1.4 (headings), 1.7 (body)\n- **Letter spacing:** 0 on display, 0.1em on uppercase labels\n\n### Type Scale\n\n| Role | Family | Weight | Size | Line Height | Letter Spacing | Token |\n|---|---|---|---|---|---|---|\n| display | Caveat | 700 | 56px | 1.15 | — | `--text-display` |\n| heading | Caveat | 700 | 40px | 1.2 | — | `--text-heading` |\n| subheading | Caveat | 400 | 28px | 1.25 | — | `--text-subheading` |\n| body-lg | Georgia | 400 | 18px | 1.7 | — | `--text-body-lg` |\n| body | Georgia | 400 | 16px | 1.7 | — | `--text-body` |\n| label | Caveat | 400 | 18px | 1.3 | 0.1em | `--text-label` |\n\n## Spacing & Layout\n\n**Base unit:** 8px\n**Density:** comfortable\n\n### Spacing Scale\n\n| Name | Value | Token |\n|---|---|---|\n| 8 | 8px | `--spacing-8` |\n| 16 | 16px | `--spacing-16` |\n| 24 | 24px | `--spacing-24` |\n| 32 | 32px | `--spacing-32` |\n| 48 | 48px | `--spacing-48` |\n| 64 | 64px | `--spacing-64` |\n| 96 | 96px | `--spacing-96` |\n\n### Border Radius\n\n| Element | Value |\n|---|---|\n| cards | 2px |\n| buttons | 2px |\n| inputs | 2px |\n| doodles | 40% 60% 70% 30% |\n\n- **Page max-width:** 1080px\n- **Section gap:** 96px\n- **Card padding:** 32px\n- **Element gap:** 24px\n\n## Components\n\n### Sketch Button\n\n**Role:** Action button\n\nTransparent fill, a 2px dashed pencil-grey border, 2px radius, bold serif italic at 0.1em tracking, 12px 32px padding, shadow 4px 4px 0 at 15% pencil. Hover cuts the fill to pencil grey, flips the text to paper, widens the shadow to 6px, lifts 4px and rotates a degree; press translates 4px 4px, rotates -2 degrees and drops the shadow. 150ms.\n\n- **Sizes:** padding 12px 32px\n- **States:** hover: invert, lift 4px, rotate 1deg; active: translate 4px, rotate -2deg, shadow none\n\n### Sketch Card\n\n**Role:** Content card and note\n\nPaper fill, a 2px solid pencil border (cards may use solid; buttons stay dashed), 2px radius, 32px padding, tilted -1 degree by default, with a 5px 5px 0 shadow at 15%. Hover returns the rotation to zero, lifts 4px and widens the shadow to 8px over 200ms. A 32px hand-drawn circle (border-radius 40% 60% 70% 30%) may sit top-right, appearing and scaling to 1.25 on hover.\n\n### Sketch Input\n\n**Role:** Forms and writing input\n\nTransparent fill with a 2px wavy rule along the bottom only (drawn with a repeating gradient), no side borders, 8px 4px padding at 16px serif. Focus turns the rule lake blue and thickens it to 3px without resizing or adding a ring.\n\n### Hand Underline\n\n**Role:** Hand-drawn underlines for headings and links\n\nA 2px dashed or single-period SVG wave, eight percent wider than the text, sitting 2px below the baseline and tilted up to a degree. Hover grows it from zero to full width over 200ms on a linear or stepped curve, never a spring.\n\n### Cross Hatched Shadow\n\n**Role:** Cross-hatched shading instead of blurred shadow\n\nA repeating 1px pattern at ±45 degrees (6px spacing, 15% pencil) fills the shaded region with no blur. Used for illustrations and hand-drawn objects that need volume; UI elements take the hard offset shadow instead.\n\n## Do's and Don'ts\n\n### Do\n\n- Borders are dashed or wavy, never perfectly straight\n- Cards may tilt up to a degree\n- Shadows are hard offsets or hatching, never blurred\n- Ground in paper, never pure white\n- Motion runs 150 to 200ms, short and direct\n- Handwriting for headings, serif for body\n\n### Don't\n\n- No perfect lines or symmetrical radii\n- No pure white ground\n- No gradients or glass blur\n- No saturated color\n- No smooth animation past 200ms\n- Never let the irregularity become a pattern\n\n## Surfaces\n\n| Level | Name | Value | Purpose |\n|---|---|---|---|\n| 0 | Paper | `#f5f0e8` | 页面画布 |\n| 1 | Card Paper | `#f5f0e8` | 卡片（与底色同，靠边框区分） |\n\n## Elevation\n\n- **Sketch offset:** `5px 5px 0 rgba(44,44,44,0.15)`\n- **Sketch hover:** `8px 8px 0 rgba(44,44,44,0.20)`\n- **Pressed:** `none`\n\n## Imagery\n\nHand-drawn line art, pencil drafts and notebook doodles. A photo may be reduced to line art before coloring. No realistic photography, gradients or smooth vector illustration.\n\n## Layout\n\nCapped at 1080px with 24px padding, sections 96px apart. Elements may tilt up to a degree for a handwritten feel, though a section keeps one direction. Whitespace may be asymmetric, like stickers arranged in a notebook.\n\n## Agent Prompt Guide\n\n### Implementation Contract\n\n- Use the requested page, user task and real content as the brief. Implement only the requested scope; identify missing business information instead of inventing data or capabilities.\n- Inspect the current project, stack and components first. Reuse its structure, routes, dependencies and components; do not rebuild unrelated pages or features.\n- Use the project's breakpoints to adapt columns and spacing for narrow and desktop screens. Preserve hierarchy and prevent accidental horizontal overflow.\n- For interactions in scope, support keyboard focus and reduced motion, with applicable disabled, loading, empty and error states.\n- Run the project's existing checks after implementation. Report only tests and visual checks actually run, and list unverified behavior.\n\nQUICK COLOR REFERENCE:\n\n- text: `#2c2c2c`\n- background: `#f5f0e8`\n- accent: `#e74c3c`\n- link: `#3498db`\n- success: `#27ae60`\n- highlight: `#f39c12`\n\nEXAMPLE COMPONENT PROMPTS:\n\n1. Build a sketch button: transparent fill, a 2px dashed #2c2c2c border, 2px radius, bold serif italic at 0.1em tracking, 12px 32px padding, box-shadow 4px 4px 0 rgba(44,44,44,0.15). Hover fills #2c2c2c, flips the text to #f5f0e8, widens the shadow to 6px and applies translateY(-4px) rotate(1deg). Active applies translate(4px,4px) rotate(-2deg) with no shadow. Transition 150ms. The page ground is #f5f0e8.\n\n## Similar Brands\n\n- **Hand Drawn Doodle** — Also hand-drawn, though doodle is livelier and heavier on ornament\n- **Latex Paper** — Same paper feel, though that one is academic typesetting rather than pencil\n\n## Quick Start\n\n```css\n\n:root {\n  /* Colors */\n  --color-pencil: #2c2c2c;\n  --color-paper: #f5f0e8;\n  --color-vermilion: #e74c3c;\n  --color-lake-blue: #3498db;\n  --color-grass: #27ae60;\n  --color-amber: #f39c12;\n\n  /* Typography — Font Families */\n  --font-hand: 'Caveat', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n  --font-serif: 'Georgia', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n\n  /* Typography — Scale */\n  --text-display: 56px;\n  --leading-display: 1.15;\n  --text-heading: 40px;\n  --leading-heading: 1.2;\n  --text-subheading: 28px;\n  --leading-subheading: 1.25;\n  --text-body-lg: 18px;\n  --leading-body-lg: 1.7;\n  --text-body: 16px;\n  --leading-body: 1.7;\n  --text-label: 18px;\n  --leading-label: 1.3;\n  --tracking-label: 0.1em;\n\n  /* Typography — Weights */\n  --font-weight-regular: 400;\n  --font-weight-bold: 700;\n\n  /* Spacing */\n  --spacing-unit: 8px;\n  --spacing-8: 8px;\n  --spacing-16: 16px;\n  --spacing-24: 24px;\n  --spacing-32: 32px;\n  --spacing-48: 48px;\n  --spacing-64: 64px;\n  --spacing-96: 96px;\n\n  /* Layout */\n  --page-max-width: 1080px;\n  --section-gap: 96px;\n  --card-padding: 32px;\n  --element-gap: 24px;\n  --density: comfortable;\n\n  /* Border Radius */\n  --radius-cards: 2px;\n  --radius-buttons: 2px;\n  --radius-inputs: 2px;\n  --radius-doodles: 40% 60% 70% 30%;\n\n  /* Surfaces */\n  --surface-paper: #f5f0e8;\n  --surface-card-paper: #f5f0e8;\n}\n\n```\n"
+  },
+  "schemaVersion": "stylekit-brief-v1",
+  "slug": "sketch-style",
+  "name": "铅笔手绘风",
+  "nameEn": "Sketch Style",
+  "category": "expressive",
+  "styleType": "visual",
+  "description": "A design style simulating pencil hand-drawing, with irregular line borders, paper texture backgrounds, handwritten font feel, sketch shadows, and doodle decorations, conveying a warm and approachable handcrafted texture.",
+  "tags": [
+    "retro"
+  ],
+  "keywords": [
+    "hand-drawn ui",
+    "sketch style",
+    "pencil sketch",
+    "doodle design",
+    "sketchy borders",
+    "handwritten font",
+    "paper texture",
+    "sketchbook aesthetic",
+    "notebook style",
+    "wireframe sketch",
+    "hand-drawn portfolio"
+  ],
+  "philosophy": "Sketch Style is a design style simulating hand-drawn pencil sketches, injecting warm handcrafted texture into digital interfaces through irregular lines, paper textures, and handwritten-feel elements.\n\nCore principles:\n- Handcrafted feel: Lines and shapes don't pursue perfect alignment, preserving the irregularity of hand-drawing\n- Paper texture: Warm beige backgrounds simulating sketchbook paper\n- Pencil lines: Borders use uneven hand-drawn style lines\n- Sketch shadows: Using cross-hatching to simulate shadow effects",
+  "aiRules": "You are a Sketch Style design frontend development expert. All generated code must strictly follow these constraints:\n\n## Absolute Prohibitions\n\n- Using perfect straight-line borders border-solid (prefer border-dashed)\n- Using pure white backgrounds bg-white\n- Using gradients bg-gradient-*\n- Using glass blur backdrop-blur\n- Using perfect rounded corners rounded-xl, rounded-2xl\n- Using overly saturated colors\n\n## Must Follow\n\n- Paper-colored background bg-[#f5f0e8]\n- Dashed or irregular borders border-2 border-dashed border-[#2c2c2c]\n- Serif italic fonts font-serif italic\n- Slight tilt rotate-[-0.5deg] or rotate-[0.5deg]\n- Pencil gray primary color #2c2c2c\n- Hand-drawn feel shadows shadow-[3px_3px_0_rgba(44,44,44,0.15)]\n\n## Color Palette\n\nPrimary:\n- Pencil gray: #2c2c2c\n- Paper beige: #f5f0e8\n\nAccent colors (low saturation):\n- Red: #e74c3c\n- Blue: #3498db\n- Green: #27ae60\n- Yellow: #f39c12\n\n## Special Effects\n\nPaper texture: Using SVG texture backgrounds\nCross-hatching shadows: Line-style semi-transparent shadows\nHand-drawn annotations: Dashed circles, wavy underlines\nIrregular arrangement: Elements slightly tilted\n\n## Self-Check\n\nAfter generating code, verify:\n1. Using paper-colored background not pure white\n2. Borders are dashed or irregular style\n3. Text uses serif italic\n4. Elements have slight tilt\n5. Overall feel is like a hand-drawn sketchbook\n\n## Animation & Interaction Rules\n\n- Pencil Shading: Hover can quickly shade line elements to pencil gray with inverted white text, simulating pencil smudging.\n- Stroke Jitter: Interactions allow slight rotation and displacement jitter, preserving hand-drawn brush stroke instability.\n- Scribble Reveal: Text emphasis prioritizes dashed/wavy underlines or hand-drawn trajectory styles.\n- Paper Press: Active state should reduce shadow and enhance tilt, expressing pen-tip paper-pressing damping feel.",
+  "doList": [
+    "Use paper-colored background bg-[#f5f0e8]",
+    "Use irregular style borders border-2 border-dashed or wavy",
+    "Use handwritten-style or serif fonts",
+    "Use cross-hatching effects for shadows instead of solid colors",
+    "Keep elements slightly tilted rotate-[-1deg] for hand-drawn feel",
+    "Use pencil gray #2c2c2c as primary color",
+    "Hover can simulate pencil shading: quickly transition from transparent to pencil gray background with inverted white text",
+    "Title and link emphasis lines use dashed/wavy hand-drawn underlines instead of perfect straight lines",
+    "Active state enhances press feel: reduce shadow and add slight tilt jitter"
+  ],
+  "dontList": [
+    "Do NOT use perfect straight lines and rounded corners",
+    "Do NOT use pure white backgrounds (should use paper color)",
+    "Do NOT use gradient effects",
+    "Do NOT use glass blur effects",
+    "Do NOT use overly saturated colors",
+    "Do NOT use long smooth animations (hand-drawn feedback should be short and direct)",
+    "Do NOT use overly regular hover changes (need to preserve rough brush stroke feel)"
+  ],
+  "colors": {
+    "primary": "#2c2c2c",
+    "secondary": "#f5f0e8",
+    "accent": [
+      "#e74c3c",
+      "#3498db",
+      "#27ae60",
+      "#f39c12"
+    ]
+  },
+  "globalCss": "/* Sketch Style 全局样式 */\n\n:root {\n  --sketch-dark: #2c2c2c;\n  --sketch-paper: #f5f0e8;\n  --sketch-red: #e74c3c;\n  --sketch-blue: #3498db;\n  --sketch-green: #27ae60;\n  --sketch-yellow: #f39c12;\n}\n\n/* 纸张纹理背景 */\n.sketch-paper {\n  background-color: var(--sketch-paper);\n  background-image: url(\"data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%232c2c2c' fill-opacity='0.03' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E\");\n}\n\n/* 手绘边框效果 */\n.sketch-border {\n  border: 2px dashed var(--sketch-dark);\n  border-radius: 2px;\n}\n\n/* 交叉阴影效果 */\n.sketch-shadow {\n  box-shadow: 3px 3px 0 rgba(44, 44, 44, 0.15);\n}\n\n/* 手绘不规则效果 */\n.sketch-wobbly {\n  transform: rotate(-0.5deg);\n}\n\n.sketch-wobbly:nth-child(even) {\n  transform: rotate(0.5deg);\n}\n\n/* 手写字体 */\n.sketch-text {\n  font-family: 'Georgia', 'Times New Roman', serif;\n  font-style: italic;\n}\n\n/* 铅笔下划线 */\n.sketch-underline {\n  text-decoration: underline;\n  text-decoration-style: wavy;\n  text-decoration-color: var(--sketch-dark);\n  text-underline-offset: 4px;\n}\n\n/* 涂鸦圆圈标记 */\n.sketch-circle {\n  border: 2px solid var(--sketch-dark);\n  border-radius: 50%;\n  transform: rotate(-2deg);\n}\n@keyframes sketch-style-fade-in {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n@keyframes sketch-style-pulse {\n  0%, 100% { opacity: 1; }\n  50% { opacity: 0.7; }\n}\n\n.sketch-style-card {\n  position: relative;\n  overflow: hidden;\n}\n\n.sketch-style-card::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  opacity: 0;\n  transition: opacity 0.3s ease;\n  background: linear-gradient(135deg, rgba(44, 44, 44, 0.05), transparent);\n  pointer-events: none;\n}\n\n.sketch-style-card:hover::before {\n  opacity: 1;\n}\n\n.sketch-style-gradient {\n  background: linear-gradient(135deg, #2c2c2c, #e74c3c);\n}\n\n.sketch-style-gradient-text {\n  background: linear-gradient(135deg, #2c2c2c, #e74c3c);\n  -webkit-background-clip: text;\n  -webkit-text-fill-color: transparent;\n  background-clip: text;\n}\n\n.sketch-style-frosted {\n  backdrop-filter: blur(12px) saturate(180%);\n  -webkit-backdrop-filter: blur(12px) saturate(180%);\n  background: rgba(44, 44, 44, 0.08);\n}\n\n.sketch-style-accent-corner {\n  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%);\n}\n\n.sketch-style-animate-in {\n  animation: sketch-style-fade-in 0.5s ease-out both;\n}",
+  "components": {
+    "button": {
+      "name": "按钮",
+      "description": "手绘风格按钮，不规则边框",
+      "code": "<button className=\"\n  px-8 py-3\n  bg-transparent\n  text-[#2c2c2c] font-serif italic font-bold tracking-widest\n  border-2 border-dashed border-[#2c2c2c]\n  rounded-sm\n  shadow-[4px_4px_0_rgba(44,44,44,0.15)]\n  hover:bg-[#2c2c2c] hover:text-[#f5f0e8]\n  hover:shadow-[6px_6px_0_rgba(44,44,44,0.25)]\n  hover:-translate-y-1 hover:rotate-1\n  active:translate-y-[4px] active:translate-x-[4px]\n  active:rotate-[-2deg] active:shadow-none\n  transition-all duration-150\n\">\n  Sketch It\n</button>"
+    },
+    "card": {
+      "name": "卡片",
+      "description": "素描本风格卡片",
+      "code": "<div className=\"\n  group p-8\n  bg-[#f5f0e8]\n  border-2 border-[#2c2c2c]\n  rounded-sm\n  -rotate-1\n  relative\n  shadow-[5px_5px_0_rgba(44,44,44,0.15)]\n  hover:rotate-0\n  hover:shadow-[8px_8px_0_rgba(44,44,44,0.2)]\n  hover:-translate-y-1\n  transition-all duration-200\n  overflow-hidden\n\">\n  <div className=\"absolute top-4 right-4 w-8 h-8 rounded-[40%_60%_70%_30%] border border-[#2c2c2c] opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-300\" />\n  <div className=\"absolute top-4 right-4 w-8 h-8 rounded-[60%_40%_30%_70%] border border-[#2c2c2c] opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 delay-75\" />\n\n  <h3 className=\"text-2xl font-serif italic font-bold text-[#2c2c2c] mb-4\">\n    Rough Draft\n  </h3>\n  <p className=\"text-[#555] font-serif leading-relaxed\">\n    Drawn with pencil, eraser, and intention. Imperfect lines still tell a clear story.\n  </p>\n</div>"
+    },
+    "input": {
+      "name": "输入框",
+      "description": "手绘风格输入框",
+      "code": "<input\n  type=\"text\"\n  placeholder=\"Write something...\"\n  className=\"\n    w-full px-4 py-3\n    bg-transparent\n    border-0 border-b-2 border-dashed border-[#2c2c2c]\n    text-[#2c2c2c] placeholder-[#999]\n    font-serif italic\n    focus:outline-none focus:border-solid focus:border-[#e74c3c]\n    transition-all\n  \"\n/>"
+    },
+    "nav": {
+      "name": "导航栏",
+      "description": "手绘风格导航栏",
+      "code": "<nav className=\"\n  px-6 py-4\n  bg-[#f5f0e8]\n  border-b-2 border-dashed border-[#2c2c2c]\n\">\n  <div className=\"max-w-4xl mx-auto flex items-center justify-between\">\n    <a href=\"/\" className=\"text-[#2c2c2c] font-serif italic text-xl\">\n      Sketchbook\n    </a>\n    <div className=\"flex gap-6\">\n      <a href=\"#\" className=\"text-[#2c2c2c] hover:text-[#e74c3c] font-serif italic text-sm transition-colors underline decoration-dashed\">\n        Drawings\n      </a>\n      <a href=\"#\" className=\"text-[#2c2c2c] hover:text-[#e74c3c] font-serif italic text-sm transition-colors underline decoration-dashed\">\n        Gallery\n      </a>\n    </div>\n  </div>\n</nav>"
+    },
+    "hero": {
+      "name": "Hero 区块",
+      "description": "手绘风格 Hero 展示区域",
+      "code": "<section className=\"\n  min-h-screen\n  flex flex-col items-center justify-center\n  bg-[#f5f0e8]\n  px-6 py-20\n  relative\n\">\n  <div className=\"absolute inset-0 opacity-5\"\n    style={{\n      backgroundImage: 'url(\"data:image/svg+xml,%3Csvg width=\\'6\\' height=\\'6\\' viewBox=\\'0 0 6 6\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'%232c2c2c\\' fill-rule=\\'evenodd\\'%3E%3Cpath d=\\'M5 0h1L0 6V5zM6 5v1H5z\\'/%3E%3C/g%3E%3C/svg%3E\")'\n    }}\n  />\n  <h1 className=\"\n    text-4xl md:text-6xl\n    font-serif italic\n    text-[#2c2c2c]\n    mb-4\n    rotate-[-1deg]\n  \">\n    Sketch Style\n  </h1>\n  <p className=\"text-xl font-serif text-[#666] mb-8 rotate-[0.5deg]\">\n    Every line tells a story\n  </p>\n  <button className=\"\n    px-8 py-4\n    bg-[#2c2c2c]\n    text-[#f5f0e8]\n    border-2 border-[#2c2c2c]\n    rounded-sm\n    font-serif italic text-lg\n    hover:bg-transparent hover:text-[#2c2c2c]\n    transition-all duration-300\n    rotate-[-0.5deg]\n  \">\n    Open Sketchbook\n  </button>\n</section>"
+    }
+  },
+  "variants": [
+    {
+      "id": "sketch-style-warm",
+      "name": "铅笔手绘风暖色版",
+      "nameEn": "Sketch Style Warm",
+      "description": "Warm-toned variant with shifted hues toward amber/orange",
+      "colors": {
+        "primary": "#2c2c2c",
+        "secondary": "#f6f2ea",
+        "accent": [
+          "#bf5e05",
+          "#6985fa",
+          "#1fab98",
+          "#9fb700"
+        ]
+      }
+    },
+    {
+      "id": "sketch-style-cool",
+      "name": "铅笔手绘风冷色版",
+      "nameEn": "Sketch Style Cool",
+      "description": "Cool-toned variant with shifted hues toward blue/teal",
+      "colors": {
+        "primary": "#2c2c2c",
+        "secondary": "#ddd8d1",
+        "accent": [
+          "#ee4380",
+          "#15a6a6",
+          "#4aa834",
+          "#ff834d"
+        ]
+      }
+    }
+  ],
+  "tokens": {
+    "border": {
+      "width": "border-2",
+      "color": "border-[#2c2c2c]",
+      "radius": "rounded-sm",
+      "style": "border-dashed"
+    },
+    "shadow": {
+      "sm": "shadow-[1px_1px_0px_rgba(44,44,44,0.3)]",
+      "md": "shadow-[2px_2px_0px_rgba(44,44,44,0.3)]",
+      "lg": "shadow-[3px_3px_0px_rgba(44,44,44,0.3)]",
+      "none": "shadow-none",
+      "hover": "hover:shadow-[2px_2px_0px_rgba(44,44,44,0.5)]",
+      "focus": "focus:shadow-[2px_2px_0px_rgba(44,44,44,0.4)]",
+      "colored": {
+        "pencil": "shadow-[2px_2px_0px_rgba(44,44,44,0.3)]"
+      }
+    },
+    "interaction": {
+      "transition": "transition-opacity duration-200",
+      "active": "active:opacity-80",
+      "hoverOpacity": "hover:opacity-90"
+    },
+    "typography": {
+      "heading": "font-sans font-semibold tracking-normal",
+      "body": "font-sans",
+      "mono": "font-mono",
+      "sizes": {
+        "hero": "text-3xl md:text-5xl lg:text-6xl",
+        "h1": "text-2xl md:text-4xl",
+        "h2": "text-xl md:text-2xl",
+        "h3": "text-lg md:text-xl",
+        "body": "text-sm md:text-base",
+        "small": "text-xs md:text-sm"
+      }
+    },
+    "spacing": {
+      "section": "py-10 md:py-16 lg:py-24",
+      "container": "px-4 md:px-6 lg:px-10",
+      "card": "p-4 md:p-6",
+      "gap": {
+        "sm": "gap-2 md:gap-3",
+        "md": "gap-3 md:gap-5",
+        "lg": "gap-5 md:gap-8"
+      }
+    },
+    "colors": {
+      "background": {
+        "primary": "bg-[#f5f0e8]",
+        "secondary": "bg-[#e8e2d8]",
+        "accent": [
+          "bg-[#2c2c2c]",
+          "bg-[#6b6b6b]",
+          "bg-[#a0a0a0]"
+        ]
+      },
+      "text": {
+        "primary": "text-[#2c2c2c]",
+        "secondary": "text-[#5a5a5a]",
+        "muted": "text-[#8a8a8a]"
+      },
+      "button": {
+        "primary": "bg-[#2c2c2c] text-[#f5f0e8]",
+        "secondary": "bg-transparent text-[#2c2c2c] border-2 border-dashed border-[#2c2c2c]",
+        "danger": "bg-[#8b3a3a] text-[#f5f0e8]"
+      }
+    },
+    "forbidden": {
+      "classes": [
+        "rounded-xl",
+        "rounded-2xl",
+        "rounded-3xl",
+        "rounded-full",
+        "shadow-lg",
+        "shadow-xl",
+        "shadow-2xl",
+        "bg-[#ff71ce]",
+        "bg-[#01cdfe]",
+        "bg-[#ff006e]",
+        "bg-[#00ff00]",
+        "text-[#ff71ce]",
+        "text-[#01cdfe]",
+        "text-[#ff006e]",
+        "border-4",
+        "font-black",
+        "bg-gradient-to-r",
+        "bg-gradient-to-l"
+      ],
+      "patterns": [
+        "^rounded-(?:xl|2xl|3xl|full)$",
+        "^shadow-(?:lg|xl|2xl)$",
+        "^bg-(?:\\[#ff|\\[#01cd|\\[#00ff)",
+        "^bg-gradient-"
+      ],
+      "reasons": {
+        "rounded-xl": "Sketch style uses minimal rounding (rounded-sm) for a hand-drawn feel",
+        "shadow-xl": "Sketch style uses very subtle pencil-like shadows, not heavy shadows",
+        "bg-[#ff71ce]": "Sketch style uses pencil tones (grays, cream), not neon colors",
+        "bg-gradient-to-r": "Sketch style uses flat paper-like surfaces, not gradients"
+      }
+    },
+    "required": {
+      "button": [
+        "rounded-sm",
+        "border-2",
+        "border-dashed",
+        "border-[#2c2c2c]",
+        "transition-opacity",
+        "duration-200",
+        "font-semibold"
+      ],
+      "card": [
+        "rounded-sm",
+        "border-2",
+        "border-dashed",
+        "border-[#2c2c2c]",
+        "bg-[#f5f0e8]",
+        "shadow-[2px_2px_0px_rgba(44,44,44,0.3)]"
+      ],
+      "input": [
+        "rounded-sm",
+        "border-2",
+        "border-dashed",
+        "border-[#2c2c2c]",
+        "bg-[#faf5ed]",
+        "font-sans",
+        "focus:shadow-[2px_2px_0px_rgba(44,44,44,0.4)]",
+        "focus:outline-none"
+      ]
+    }
+  },
+  "recipes": {
+    "button": {
+      "id": "button",
+      "name": "Button",
+      "nameZh": "按钮",
+      "description": "Hand-drawn feel button with dashed borders, pencil tones and subtle shadows",
+      "skeleton": {
+        "element": "button",
+        "baseClasses": [
+          "font-semibold",
+          "border-2 border-dashed border-[#2c2c2c]",
+          "rounded-sm",
+          "transition-opacity duration-200"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "size",
+          "label": "Size",
+          "labelZh": "尺寸",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "px-3 py-1.5 text-sm"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "px-4 py-2 md:px-6 md:py-3 text-sm md:text-base"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "px-6 py-3 md:px-8 md:py-4 text-base md:text-lg"
+            }
+          ],
+          "default": "md"
+        },
+        {
+          "id": "fullWidth",
+          "label": "Full Width",
+          "labelZh": "全宽",
+          "type": "boolean",
+          "default": false,
+          "trueClasses": "w-full"
+        }
+      ],
+      "variants": {
+        "primary": {
+          "id": "primary",
+          "label": "Primary",
+          "labelZh": "主要",
+          "classes": [
+            "bg-[#2c2c2c] text-[#f5f0e8]",
+            "shadow-[2px_2px_0px_rgba(44,44,44,0.3)]"
+          ]
+        },
+        "secondary": {
+          "id": "secondary",
+          "label": "Secondary",
+          "labelZh": "次要",
+          "classes": [
+            "bg-transparent text-[#2c2c2c]"
+          ]
+        },
+        "outline": {
+          "id": "outline",
+          "label": "Outline",
+          "labelZh": "轮廓",
+          "classes": [
+            "bg-[#f5f0e8] text-[#2c2c2c]",
+            "shadow-[1px_1px_0px_rgba(44,44,44,0.3)]"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "icon",
+          "label": "Icon",
+          "labelZh": "图标",
+          "required": false,
+          "type": "icon"
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "labelZh": "文字",
+          "required": true,
+          "default": "Click Me",
+          "type": "text"
+        }
+      ],
+      "states": {
+        "hover": [
+          "hover:opacity-90"
+        ],
+        "active": [
+          "active:opacity-80"
+        ],
+        "disabled": [
+          "opacity-40 cursor-not-allowed"
+        ]
+      }
+    },
+    "card": {
+      "id": "card",
+      "name": "Card",
+      "nameZh": "卡片",
+      "description": "Paper-like card with dashed borders and pencil-drawn aesthetic",
+      "skeleton": {
+        "element": "div",
+        "baseClasses": [
+          "bg-[#f5f0e8]",
+          "border-2 border-dashed border-[#2c2c2c]",
+          "rounded-sm",
+          "shadow-[2px_2px_0px_rgba(44,44,44,0.3)]",
+          "transition-opacity duration-200"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "padding",
+          "label": "Padding",
+          "labelZh": "内边距",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "p-3 md:p-4"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "p-4 md:p-6"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "p-6 md:p-8"
+            }
+          ],
+          "default": "md"
+        },
+        {
+          "id": "interactive",
+          "label": "Interactive",
+          "labelZh": "可交互",
+          "type": "boolean",
+          "default": true,
+          "trueClasses": "cursor-pointer"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Default",
+          "labelZh": "默认",
+          "classes": []
+        },
+        "torn": {
+          "id": "torn",
+          "label": "Torn Edge",
+          "labelZh": "撕纸效果",
+          "classes": [
+            "bg-[#e8e2d8]",
+            "shadow-[3px_3px_0px_rgba(44,44,44,0.3)]"
+          ]
+        },
+        "notebook": {
+          "id": "notebook",
+          "label": "Notebook",
+          "labelZh": "笔记本",
+          "classes": [
+            "bg-white",
+            "border-l-4 border-l-[#c85050]"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "title",
+          "label": "Title",
+          "labelZh": "标题",
+          "required": false,
+          "default": "Card Title",
+          "type": "text"
+        },
+        {
+          "id": "children",
+          "label": "Content",
+          "labelZh": "内容",
+          "required": true,
+          "default": "Card content goes here",
+          "type": "children"
+        }
+      ],
+      "states": {
+        "hover": [
+          "hover:shadow-[2px_2px_0px_rgba(44,44,44,0.5)]"
+        ]
+      }
+    },
+    "input": {
+      "id": "input",
+      "name": "Input",
+      "nameZh": "输入框",
+      "description": "Pencil-sketch input with dashed border and warm paper background",
+      "skeleton": {
+        "element": "input",
+        "baseClasses": [
+          "w-full",
+          "border-2 border-dashed border-[#2c2c2c]",
+          "rounded-sm",
+          "bg-[#faf5ed]",
+          "font-sans",
+          "text-[#2c2c2c]",
+          "placeholder:text-[#8a8a8a]",
+          "focus:outline-none",
+          "transition-all duration-200"
+        ]
+      },
+      "parameters": [
+        {
+          "id": "size",
+          "label": "Size",
+          "labelZh": "尺寸",
+          "type": "select",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small",
+              "labelZh": "小",
+              "classes": "px-2 py-1.5 text-sm"
+            },
+            {
+              "value": "md",
+              "label": "Medium",
+              "labelZh": "中",
+              "classes": "px-3 py-2 md:px-4 md:py-3 text-sm md:text-base"
+            },
+            {
+              "value": "lg",
+              "label": "Large",
+              "labelZh": "大",
+              "classes": "px-4 py-3 md:px-5 md:py-4 text-base md:text-lg"
+            }
+          ],
+          "default": "md"
+        }
+      ],
+      "variants": {
+        "default": {
+          "id": "default",
+          "label": "Default",
+          "labelZh": "默认",
+          "classes": []
+        },
+        "underline": {
+          "id": "underline",
+          "label": "Underline",
+          "labelZh": "下划线",
+          "classes": [
+            "border-0 border-b-2 border-dashed border-b-[#2c2c2c]",
+            "rounded-none",
+            "bg-transparent"
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "placeholder",
+          "label": "Placeholder",
+          "labelZh": "占位符",
+          "required": false,
+          "default": "Type here...",
+          "type": "text"
+        }
+      ],
+      "states": {
+        "focus": [
+          "focus:shadow-[2px_2px_0px_rgba(44,44,44,0.4)]"
+        ],
+        "disabled": [
+          "opacity-40 cursor-not-allowed"
+        ]
+      }
+    }
+  },
+  "readiness": {
+    "styleSlug": "sketch-style",
+    "source": "fallback",
+    "themeModes": [
+      "light",
+      "dark"
+    ],
+    "darkMode": {
+      "support": "fallback",
+      "strategy": "fallback",
+      "guidance": [
+        "This style contains dark-mode signals, but no curated dark token contract has been reviewed.",
+        "Verify contrast, border visibility, and accent saturation before production use."
+      ]
+    },
+    "states": {
+      "default": {
+        "support": "complete",
+        "guidance": [
+          "Define a visible default state with semantic tokens, not one-off colors."
+        ]
+      },
+      "hover": {
+        "support": "complete",
+        "guidance": [
+          "Define a visible hover state with semantic tokens, not one-off colors."
+        ]
+      },
+      "focus-visible": {
+        "support": "complete",
+        "guidance": [
+          "Define a visible focus-visible state with semantic tokens, not one-off colors."
+        ]
+      },
+      "active": {
+        "support": "partial",
+        "guidance": [
+          "Provide a active state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "disabled": {
+        "support": "partial",
+        "guidance": [
+          "Provide a disabled state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "loading": {
+        "support": "partial",
+        "guidance": [
+          "Provide a loading state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "skeleton": {
+        "support": "partial",
+        "guidance": [
+          "Provide a skeleton state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "empty": {
+        "support": "partial",
+        "guidance": [
+          "Provide a empty state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "error": {
+        "support": "partial",
+        "guidance": [
+          "Provide a error state before production use; keep sizing stable across state changes."
+        ]
+      },
+      "success": {
+        "support": "partial",
+        "guidance": [
+          "Provide a success state before production use; keep sizing stable across state changes."
+        ]
+      }
+    },
+    "components": {
+      "button": {
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "loading"
+        ],
+        "guidance": [
+          "Keep icon and label positions stable between default and loading states.",
+          "Disabled buttons need lower contrast but must remain readable."
+        ]
+      },
+      "input": {
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "disabled",
+          "error",
+          "success"
+        ],
+        "guidance": [
+          "Reserve vertical space for helper or error text to avoid layout shift.",
+          "Use focus-visible rings that remain legible against the style background."
+        ]
+      },
+      "card": {
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "loading",
+          "skeleton",
+          "empty"
+        ],
+        "guidance": [
+          "Card hover should clarify interactivity; static content cards do not need hover lift.",
+          "Skeletons should match the final card rhythm and aspect ratio."
+        ]
+      },
+      "form": {
+        "states": [
+          "default",
+          "focus-visible",
+          "disabled",
+          "loading",
+          "error",
+          "success"
+        ],
+        "guidance": [
+          "Show validation close to the field and include a page-level submit failure message.",
+          "Do not replace form content with a spinner unless the user can still see context."
+        ]
+      },
+      "table": {
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "loading",
+          "empty",
+          "error"
+        ],
+        "guidance": [
+          "Keep header, density, and horizontal scrolling predictable on mobile.",
+          "Empty and error rows should preserve table structure."
+        ]
+      },
+      "modal": {
+        "states": [
+          "default",
+          "focus-visible",
+          "loading",
+          "error",
+          "success"
+        ],
+        "guidance": [
+          "Trap focus, restore focus on close, and provide Escape plus explicit close controls.",
+          "Avoid long animated entrances; clarity matters more than spectacle."
+        ]
+      },
+      "toast": {
+        "states": [
+          "default",
+          "error",
+          "success"
+        ],
+        "guidance": [
+          "Use polite live-region behavior for non-critical updates.",
+          "Do not rely on color alone for success or error meaning."
+        ]
+      },
+      "empty-state": {
+        "states": [
+          "empty",
+          "loading",
+          "error"
+        ],
+        "guidance": [
+          "Give the user a specific next action, not generic explanatory copy.",
+          "Keep illustrations secondary to the task recovery path."
+        ]
+      }
+    },
+    "motion": {
+      "support": "partial",
+      "duration": "120-220ms",
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "reducedMotion": "Disable transform-based entrances and preserve opacity-only feedback.",
+      "guidance": [
+        "Use motion for feedback and hierarchy, not decoration.",
+        "Respect prefers-reduced-motion for all non-essential transitions."
+      ]
+    },
+    "accessibility": {
+      "support": "partial",
+      "focus": "Use a 2px visible focus-visible ring with offset from the component edge.",
+      "targetSize": "Interactive controls should be at least 44px tall on touch surfaces.",
+      "aria": "Use native controls first; add ARIA only for composite widgets.",
+      "guidance": [
+        "Check contrast in both light and dark modes.",
+        "Keyboard navigation must cover menus, dialogs, forms, and generated tables."
+      ]
+    },
+    "performance": {
+      "support": "fallback",
+      "costs": [
+        "No style-specific performance cost profile has been curated yet."
+      ],
+      "guidance": [
+        "Check heavy shadows, blur, large media, and scroll-linked effects manually.",
+        "Use explicit media dimensions and avoid layout-shifting hover states."
+      ]
+    },
+    "promptAddons": [
+      "Before production, add dark mode, loading, empty, error, disabled, success, hover, and focus-visible states.",
+      "Verify contrast, keyboard navigation, target size, and reduced-motion behavior manually."
+    ],
+    "coverage": {
+      "darkMode": 35,
+      "states": 79,
+      "motion": 70,
+      "accessibility": 70,
+      "performance": 35,
+      "overall": 58
+    }
+  },
+  "lintRules": {
+    "schemaVersion": "stylekit-lint-v1",
+    "sources": [
+      "tokens"
+    ],
+    "forbiddenClasses": [
+      {
+        "className": "rounded-xl",
+        "reason": "Sketch style uses minimal rounding (rounded-sm) for a hand-drawn feel",
+        "source": "tokens"
+      },
+      {
+        "className": "rounded-2xl",
+        "reason": "\"rounded-2xl\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "rounded-3xl",
+        "reason": "\"rounded-3xl\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "rounded-full",
+        "reason": "\"rounded-full\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "shadow-lg",
+        "reason": "\"shadow-lg\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "shadow-xl",
+        "reason": "Sketch style uses very subtle pencil-like shadows, not heavy shadows",
+        "source": "tokens"
+      },
+      {
+        "className": "shadow-2xl",
+        "reason": "\"shadow-2xl\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "bg-[#ff71ce]",
+        "reason": "Sketch style uses pencil tones (grays, cream), not neon colors",
+        "source": "tokens"
+      },
+      {
+        "className": "bg-[#01cdfe]",
+        "reason": "\"bg-[#01cdfe]\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "bg-[#ff006e]",
+        "reason": "\"bg-[#ff006e]\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "bg-[#00ff00]",
+        "reason": "\"bg-[#00ff00]\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "text-[#ff71ce]",
+        "reason": "\"text-[#ff71ce]\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "text-[#01cdfe]",
+        "reason": "\"text-[#01cdfe]\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "text-[#ff006e]",
+        "reason": "\"text-[#ff006e]\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "border-4",
+        "reason": "\"border-4\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "font-black",
+        "reason": "\"font-black\" is forbidden in this style",
+        "source": "tokens"
+      },
+      {
+        "className": "bg-gradient-to-r",
+        "reason": "Sketch style uses flat paper-like surfaces, not gradients",
+        "source": "tokens"
+      },
+      {
+        "className": "bg-gradient-to-l",
+        "reason": "\"bg-gradient-to-l\" is forbidden in this style",
+        "source": "tokens"
+      }
+    ],
+    "forbiddenPatterns": [
+      {
+        "pattern": "^rounded-(?:xl|2xl|3xl|full)$",
+        "flags": "",
+        "source": "tokens",
+        "reasons": {
+          "rounded-xl": "Sketch style uses minimal rounding (rounded-sm) for a hand-drawn feel",
+          "shadow-xl": "Sketch style uses very subtle pencil-like shadows, not heavy shadows",
+          "bg-[#ff71ce]": "Sketch style uses pencil tones (grays, cream), not neon colors",
+          "bg-gradient-to-r": "Sketch style uses flat paper-like surfaces, not gradients"
+        }
+      },
+      {
+        "pattern": "^shadow-(?:lg|xl|2xl)$",
+        "flags": "",
+        "source": "tokens",
+        "reasons": {
+          "rounded-xl": "Sketch style uses minimal rounding (rounded-sm) for a hand-drawn feel",
+          "shadow-xl": "Sketch style uses very subtle pencil-like shadows, not heavy shadows",
+          "bg-[#ff71ce]": "Sketch style uses pencil tones (grays, cream), not neon colors",
+          "bg-gradient-to-r": "Sketch style uses flat paper-like surfaces, not gradients"
+        }
+      },
+      {
+        "pattern": "^bg-(?:\\[#ff|\\[#01cd|\\[#00ff)",
+        "flags": "",
+        "source": "tokens",
+        "reasons": {
+          "rounded-xl": "Sketch style uses minimal rounding (rounded-sm) for a hand-drawn feel",
+          "shadow-xl": "Sketch style uses very subtle pencil-like shadows, not heavy shadows",
+          "bg-[#ff71ce]": "Sketch style uses pencil tones (grays, cream), not neon colors",
+          "bg-gradient-to-r": "Sketch style uses flat paper-like surfaces, not gradients"
+        }
+      },
+      {
+        "pattern": "^bg-gradient-",
+        "flags": "",
+        "source": "tokens",
+        "reasons": {
+          "rounded-xl": "Sketch style uses minimal rounding (rounded-sm) for a hand-drawn feel",
+          "shadow-xl": "Sketch style uses very subtle pencil-like shadows, not heavy shadows",
+          "bg-[#ff71ce]": "Sketch style uses pencil tones (grays, cream), not neon colors",
+          "bg-gradient-to-r": "Sketch style uses flat paper-like surfaces, not gradients"
+        }
+      }
+    ],
+    "required": {
+      "button": {
+        "classes": [
+          "rounded-sm",
+          "border-2",
+          "border-dashed",
+          "border-[#2c2c2c]",
+          "transition-opacity",
+          "duration-200",
+          "font-semibold"
+        ],
+        "source": "tokens"
+      },
+      "card": {
+        "classes": [
+          "rounded-sm",
+          "border-2",
+          "border-dashed",
+          "border-[#2c2c2c]",
+          "bg-[#f5f0e8]",
+          "shadow-[2px_2px_0px_rgba(44,44,44,0.3)]"
+        ],
+        "source": "tokens"
+      },
+      "input": {
+        "classes": [
+          "rounded-sm",
+          "border-2",
+          "border-dashed",
+          "border-[#2c2c2c]",
+          "bg-[#faf5ed]",
+          "font-sans",
+          "focus:shadow-[2px_2px_0px_rgba(44,44,44,0.4)]",
+          "focus:outline-none"
+        ],
+        "source": "tokens"
+      }
+    },
+    "exempt": [
+      "rounded-sm",
+      "border-2",
+      "border-dashed",
+      "border-[#2c2c2c]",
+      "transition-opacity",
+      "duration-200",
+      "font-semibold",
+      "bg-[#f5f0e8]",
+      "shadow-[2px_2px_0px_rgba(44,44,44,0.3)]",
+      "bg-[#faf5ed]",
+      "font-sans",
+      "shadow-[2px_2px_0px_rgba(44,44,44,0.4)]",
+      "outline-none"
+    ],
+    "unsupportedRules": []
+  },
+  "provenance": {
+    "source": "static",
+    "contentHash": "fnv1a32:9128424a",
+    "url": "https://www.stylekit.top/api/styles/sketch-style/brief"
+  },
+  "_stylekitSource": {
+    "kind": "http-api",
+    "contract": "stylekit-brief-v1",
+    "url": "https://www.stylekit.top/api/styles/sketch-style/brief",
+    "degraded": false
+  }
+}
